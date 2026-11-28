@@ -20,6 +20,7 @@ statGrowthMultipliersAbs:
     strength: -5
     melee: -5
     mana: -5
+    psiSkill: -5
   -
     tu: 0
     stamina: 0
@@ -31,6 +32,7 @@ statGrowthMultipliersAbs:
     strength: 0
     melee: 0
     mana: 0
+    psiSkill: 0
   -
     tu: 5
     stamina: 5
@@ -42,6 +44,7 @@ statGrowthMultipliersAbs:
     strength: 5
     melee: 5
     mana: 10
+    psiSkill: 5
   -
     tu: 10
     stamina: 10
@@ -53,6 +56,7 @@ statGrowthMultipliersAbs:
     strength: 10
     melee: 10
     mana: 20
+    psiSkill: 10
   -
     tu: 15
     stamina: 15
@@ -64,6 +68,7 @@ statGrowthMultipliersAbs:
     strength: 15
     melee: 15
     mana: 30
+    psiSkill: 15
 statGrowthMultipliers:
   tu: 0
   stamina: 0
@@ -76,7 +81,7 @@ statGrowthMultipliers:
   melee: 0
   mana: 0
   psiStrength: 0
-  psiSkill: 5
+  psiSkill: 0
 aimMultipliers: [0.5, 0.8, 1.0, 1.0, 1.0]
 armorMultipliers: [0.5, 0.8, 1.0, 1.0, 1.0]
 armorMultipliersAbs: [0, 0, 0, 3, 5]

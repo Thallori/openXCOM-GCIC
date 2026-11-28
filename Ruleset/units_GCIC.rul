@@ -11,12 +11,13 @@ units:
       # melee: 35
       # strength: 20
       # psiStrength: 30
-      # psiSkill: 0
+      # psiSkill: 5
       # mana: 25
 
   - type: STR_DRONE_HYBRID_1
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_HYBRID_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 40
@@ -28,7 +29,7 @@ units:
       melee: 35
       strength: 10
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_PLEX_DRONE_HYBRID_ARMOR
     standHeight: 22
@@ -59,6 +60,7 @@ units:
   - type: STR_DRONE_HUMAN_1
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_HUMAN_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 45
@@ -70,7 +72,7 @@ units:
       melee: 25
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_PLEX_DRONE_HUMAN_ARMOR
     standHeight: 22
@@ -101,6 +103,7 @@ units:
   - type: STR_DRONE_SHARK_1
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_SHARK_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 40
@@ -112,7 +115,7 @@ units:
       melee: 40
       strength: 25
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_PLEX_DRONE_SHARK_ARMOR
     standHeight: 22
@@ -123,6 +126,7 @@ units:
   - type: STR_DRONE_DEEP_1
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_DEEP_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 30
@@ -134,7 +138,7 @@ units:
       melee: 35
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_PLEX_DRONE_DEEP_ARMOR
     standHeight: 22
@@ -145,6 +149,7 @@ units:
   - type: STR_DRONE_FLOATER_1
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_FLOATER_ITEM
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 45
@@ -156,7 +161,7 @@ units:
       melee: 35
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_PLEX_DRONE_FLOATER_ARMOR
     standHeight: 22
@@ -168,6 +173,7 @@ units:
   - type: STR_DRONE_HYBRID_2
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_HYBRID_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 40
@@ -179,7 +185,7 @@ units:
       melee: 35
       strength: 10
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_GCIC_DRONE_HYBRID_ARMOR_NORECOVER
     standHeight: 22
@@ -235,6 +241,7 @@ units:
   - type: STR_DRONE_HUMAN_2
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_HUMAN_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 45
@@ -246,7 +253,7 @@ units:
       melee: 25
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_GCIC_DRONE_HUMAN_ARMOR_NORECOVER
     standHeight: 22
@@ -307,6 +314,7 @@ units:
   - type: STR_DRONE_SHARK_2
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_SHARK_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 40
@@ -318,7 +326,7 @@ units:
       melee: 40
       strength: 25
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_GCICVEST_DRONE_SHARK_ARMOR_NORECOVER
     standHeight: 22
@@ -329,6 +337,7 @@ units:
   - type: STR_DRONE_DEEP_2
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_DEEP_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 30
@@ -340,7 +349,7 @@ units:
       melee: 35
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_GCIC_DRONE_DEEP_ARMOR_NORECOVER
     standHeight: 22
@@ -351,6 +360,7 @@ units:
   - type: STR_DRONE_FLOATER_2
     race: STR_RACE_DRONE
     civilianRecoveryType: STR_DRONE_FLOATER_ITEM
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 45
@@ -362,7 +372,7 @@ units:
       melee: 35
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_GCIC_DRONE_FLOATER_ARMOR_NORECOVER
     standHeight: 22
@@ -371,10 +381,11 @@ units:
     deathSound: [143, 144, 145]
     builtInWeaponSets: *drone2LaserMedium
 #augment faction
-  - type: STR_BOOSTER_PUBLIC
+  - &refIronBooster
+    type: STR_BOOSTER_PRIVATE
     race: STR_IRONEYES
     rank: STR_RANK_5
-    liveAlien: STR_BOUNTY_1
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 55
@@ -386,116 +397,7 @@ units:
       melee: 45
       strength: 40
       psiStrength: 30
-      psiSkill: 0
-      mana: 20
-    armor: STR_BOOSTER_ARMOR
-    standHeight: 22
-    kneelHeight: 14
-    value: 5
-    deathSound: [41, 42, 43]
-    intelligence: 2
-    aggression: 3
-    sniper: 20
-    moraleLossWhenKilled: 75
-    canSurrender: true
-  - type: STR_RIPPER_PUBLIC
-    race: STR_IRONEYES
-    rank: STR_RANK_4
-    liveAlien: STR_BOUNTY_1
-    stats:
-      tu: 50
-      stamina: 60
-      health: 45
-      bravery: 70
-      reactions: 40
-      firing: 50
-      throwing: 40
-      melee: 50
-      strength: 40
-      psiStrength: 30
-      psiSkill: 0
-      mana: 20
-    armor: STR_RIPPER_ARMOR
-    standHeight: 22
-    kneelHeight: 14
-    value: 10
-    deathSound: [44, 45, 46]
-    intelligence: 2
-    aggression: 2
-    sniper: 20
-    canSurrender: true
-  - type: STR_BREAKER_PUBLIC
-    race: STR_IRONEYES
-    rank: STR_RANK_3
-    liveAlien: STR_BOUNTY_1
-    stats:
-      tu: 55
-      stamina: 50
-      health: 45
-      bravery: 70
-      reactions: 50
-      firing: 45
-      throwing: 60
-      melee: 40
-      strength: 45
-      psiStrength: 30
-      psiSkill: 0
-      mana: 20
-    armor: STR_BREAKER_ARMOR
-    standHeight: 22
-    kneelHeight: 14
-    value: 15
-    deathSound: [126, 141, 142]
-    intelligence: 2
-    aggression: 5
-    sniper: 20
-    canSurrender: true
-  - type: STR_HITTER_PUBLIC
-    race: STR_IRONEYES
-    rank: STR_RANK_2
-    liveAlien: STR_BOUNTY_1
-    stats:
-      tu: 65
-      stamina: 65
-      health: 50
-      bravery: 90
-      reactions: 50
-      firing: 60
-      throwing: 60
-      melee: 60
-      strength: 50
-      psiStrength: 30
-      psiSkill: 0
-      mana: 20
-    armor: STR_HITTER_ARMOR
-    standHeight: 22
-    kneelHeight: 14
-    floatHeight: 2
-    value: 20
-    deathSound: [143, 144, 145]
-    moveSound: 15
-    intelligence: 2
-    aggression: 1
-    spotter: 1
-    sniper: 80
-    moraleLossWhenKilled: 110
-    canSurrender: true
-
-  - type: STR_BOOSTER_PRIVATE
-    race: STR_IRONEYES
-    rank: STR_RANK_5
-    stats:
-      tu: 45
-      stamina: 55
-      health: 45
-      bravery: 70
-      reactions: 35
-      firing: 45
-      throwing: 40
-      melee: 45
-      strength: 40
-      psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 20
     armor: STR_BOOSTER_ARMOR
     standHeight: 22
@@ -507,9 +409,11 @@ units:
     sniper: 20
     moraleLossWhenKilled: 75
     canSurrender: true
-  - type: STR_RIPPER_PRIVATE
+  - &refIronRipper
+    type: STR_RIPPER_PRIVATE
     race: STR_IRONEYES
     rank: STR_RANK_4
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 60
@@ -521,7 +425,7 @@ units:
       melee: 50
       strength: 40
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 20
     armor: STR_RIPPER_ARMOR
     standHeight: 22
@@ -532,9 +436,11 @@ units:
     aggression: 2
     sniper: 20
     canSurrender: true
-  - type: STR_BREAKER_PRIVATE
+  - &refIronBreaker
+    type: STR_BREAKER_PRIVATE
     race: STR_IRONEYES
     rank: STR_RANK_3
+    psiWeapon: ""
     stats:
       tu: 55
       stamina: 50
@@ -546,7 +452,7 @@ units:
       melee: 40
       strength: 45
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 20
     armor: STR_BREAKER_ARMOR
     standHeight: 22
@@ -557,21 +463,23 @@ units:
     aggression: 5
     sniper: 20
     canSurrender: true
-  - type: STR_HITTER_PRIVATE
+  - &refIronHitter
+    type: STR_HITTER_PRIVATE
     race: STR_IRONEYES
     rank: STR_RANK_2
+    psiWeapon: ""
     stats:
       tu: 65
       stamina: 65
       health: 55
       bravery: 90
       reactions: 50
-      firing: 60
-      throwing: 60
-      melee: 60
+      firing: 65
+      throwing: 65
+      melee: 65
       strength: 50
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 20
       mana: 20
     armor: STR_HITTER_ARMOR
     standHeight: 22
@@ -586,37 +494,29 @@ units:
     sniper: 80
     moraleLossWhenKilled: 110
     canSurrender: true
-#hacker faction
-  - type: STR_FREELANCER_PUBLIC
-    race: STR_NETRUNNERS
-    rank: STR_RANK_5
-    liveAlien: STR_BOUNTY_1
-    stats:
-      tu: 50
-      stamina: 60
-      health: 35
-      bravery: 70
-      reactions: 40
-      firing: 40
-      throwing: 30
-      melee: 30
-      strength: 30
-      psiStrength: 30
-      psiSkill: 0
-      mana: 40
-    armor: STR_FREELANCER_ARMOR
-    standHeight: 22
-    kneelHeight: 14
-    value: 3
-    deathSound: [41, 42, 43]
-    intelligence: 2
-    aggression: 1
-    sniper: 20
-    canSurrender: true
 
-  - type: STR_FREELANCER_PRIVATE
+  - type: STR_BOOSTER_PUBLIC
+    refNode: *refIronBooster
+    liveAlien: STR_BOUNTY_1
+    value: 5
+  - type: STR_RIPPER_PUBLIC
+    refNode: *refIronRipper
+    liveAlien: STR_BOUNTY_1
+    value: 10
+  - type: STR_BREAKER_PUBLIC
+    refNode: *refIronBreaker
+    liveAlien: STR_BOUNTY_1
+    value: 15
+  - type: STR_HITTER_PUBLIC
+    refNode: *refIronHitter
+    liveAlien: STR_BOUNTY_1
+    value: 20
+#hacker faction
+  - &refNetFreelancer
+    type: STR_FREELANCER_PRIVATE
     race: STR_NETRUNNERS
     rank: STR_RANK_5
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 60
@@ -628,7 +528,7 @@ units:
       melee: 30
       strength: 30
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 10
       mana: 40
     armor: STR_FREELANCER_ARMOR
     standHeight: 22
@@ -640,9 +540,11 @@ units:
     sniper: 20
     moraleLossWhenKilled: 50
     canSurrender: true
-  - type: STR_SKIPTRACER_PRIVATE
+  - &refNetSkiptracer
+    type: STR_SKIPTRACER_PRIVATE
     race: STR_NETRUNNERS
     rank: STR_RANK_4
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 45
@@ -654,7 +556,7 @@ units:
       melee: 35
       strength: 35
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 20
       mana: 40
     armor: STR_SKIPTRACER_ARMOR
     standHeight: 22
@@ -665,9 +567,11 @@ units:
     aggression: 1
     sniper: 20
     canSurrender: true
-  - type: STR_WIRETAPPER_PRIVATE
+  - &refNetWiretapper
+    type: STR_WIRETAPPER_PRIVATE
     race: STR_NETRUNNERS
     rank: STR_RANK_3
+    psiWeapon: ""
     stats:
       tu: 65
       stamina: 60
@@ -679,7 +583,7 @@ units:
       melee: 45
       strength: 40
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 20
       mana: 40
     armor: STR_WIRETAPPER_ARMOR
     standHeight: 22
@@ -692,11 +596,25 @@ units:
     aggression: 1
     sniper: 20
     canSurrender: true
+
+  - type: STR_FREELANCER_PUBLIC
+    refNode: *refNetFreelancer
+    liveAlien: STR_BOUNTY_1
+    value: 3
+  - type: STR_SKIPTRACER_PUBLIC
+    refNode: *refNetSkiptracer
+    liveAlien: STR_BOUNTY_1
+    value: 6
+  - type: STR_WIRETAPPER_PUBLIC
+    refNode: *refNetWiretapper
+    liveAlien: STR_BOUNTY_1
+    value: 9
 #xenodrug faction
   - &refViceFarmer
     type: STR_VICEFARMER_PRIVATE
     race: STR_VICE
     rank: STR_RANK_5
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 40
@@ -708,7 +626,7 @@ units:
       melee: 30
       strength: 35
       psiStrength: 20
-      psiSkill: 0
+      psiSkill: 15
       mana: 15
     armor: STR_VICEFARMER_ARMOR
     standHeight: 22
@@ -724,6 +642,7 @@ units:
     type: STR_VICESMUGGLER_PRIVATE
     race: STR_VICE
     rank: STR_RANK_4
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 60
@@ -735,7 +654,7 @@ units:
       melee: 30
       strength: 30
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 15
       mana: 15
     armor: STR_VICESMUGGLER_ARMOR
     standHeight: 22
@@ -750,6 +669,7 @@ units:
     type: STR_VICEBOSS_PRIVATE
     race: STR_VICE
     rank: STR_RANK_3
+    psiWeapon: ""
     stats:
       tu: 55
       stamina: 55
@@ -761,7 +681,7 @@ units:
       melee: 55
       strength: 55
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 15
       mana: 15
     armor: STR_VICEBOSS_ARMOR
     standHeight: 22
@@ -790,6 +710,7 @@ units:
     type: STR_SSPGUARD_PRIVATE
     race: STR_SSP
     rank: STR_RANK_5
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 50
@@ -801,7 +722,7 @@ units:
       melee: 40
       strength: 35
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 10
       mana: 40
     armor: STR_SSPGUARD_ARMOR
     standHeight: 22
@@ -817,6 +738,7 @@ units:
     type: STR_SSPOFFICER_PRIVATE
     race: STR_SSP
     rank: STR_RANK_4
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 50
@@ -828,7 +750,7 @@ units:
       melee: 50
       strength: 40
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 10
       mana: 40
     armor: STR_SSPOFFICER_ARMOR
     standHeight: 22
@@ -844,6 +766,7 @@ units:
     type: STR_SSPSUPERVISOR_PRIVATE
     race: STR_SSP
     rank: STR_RANK_3
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 60
@@ -855,7 +778,7 @@ units:
       melee: 45
       strength: 35
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 10
       mana: 40
     armor: STR_SSPSUPERVISOR_ARMOR
     standHeight: 22
@@ -907,6 +830,7 @@ units:
     race: STR_RACE_DRONE
     rank: STR_RANK_DRONE
     liveAlien: STR_DRONE_HYBRID_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 40
@@ -918,7 +842,7 @@ units:
       melee: 35
       strength: 10
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_DRONEHYBRID_ARMOR
     standHeight: 22
@@ -932,6 +856,7 @@ units:
     race: STR_RACE_DRONE
     rank: STR_RANK_DRONE
     liveAlien: STR_DRONE_HUMAN_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 45
@@ -943,7 +868,7 @@ units:
       melee: 25
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_DRONEHUMAN_ARMOR
     standHeight: 22
@@ -957,6 +882,7 @@ units:
     race: STR_RACE_DRONE
     rank: STR_RANK_DRONE
     liveAlien: STR_DRONE_SHARK_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 40
@@ -968,7 +894,7 @@ units:
       melee: 40
       strength: 25
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_DRONESHARK_ARMOR
     standHeight: 22
@@ -982,6 +908,7 @@ units:
     race: STR_RACE_DRONE
     rank: STR_RANK_DRONE
     liveAlien: STR_DRONE_DEEP_ITEM
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 30
@@ -993,7 +920,7 @@ units:
       melee: 35
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_DRONEDEEP_ARMOR
     standHeight: 22
@@ -1007,6 +934,7 @@ units:
     race: STR_RACE_DRONE
     rank: STR_RANK_DRONE
     liveAlien: STR_DRONE_FLOATER_ITEM
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 45
@@ -1018,7 +946,7 @@ units:
       melee: 35
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 25
     armor: STR_DRONEFLOATER_ARMOR
     standHeight: 22
@@ -1033,6 +961,7 @@ units:
     race: STR_ANIMALS
     rank: STR_RANK_ANIMAL
     liveAlien: STR_SHARES_MEDI
+    psiWeapon: ""
     stats:
       tu: 105
       stamina: 135
@@ -1043,7 +972,7 @@ units:
       throwing: 0
       strength: 110
       psiStrength: 20
-      psiSkill: 0
+      psiSkill: 80
       melee: 100
       mana: 80
     armor: STR_CHRYSSALID_ARMOR
@@ -1063,6 +992,7 @@ units:
     race: STR_ANIMALS
     rank: STR_RANK_ANIMAL
     liveAlien: STR_BOUNTY_2
+    psiWeapon: ""
     stats:
       tu: 95
       stamina: 100
@@ -1073,7 +1003,7 @@ units:
       throwing: 0
       strength: 90
       psiStrength: 20
-      psiSkill: 0
+      psiSkill: 80
       melee: 90
       mana: 80
     armor: STR_CHRYSSALID_ELDER_ARMOR
@@ -1093,6 +1023,7 @@ units:
     race: STR_ANIMALS
     rank: STR_RANK_ANIMAL
     liveAlien: STR_SHARES_MEDI
+    psiWeapon: ""
     stats:
       tu: 40
       stamina: 80
@@ -1103,7 +1034,7 @@ units:
       throwing: 0
       strength: 60
       psiStrength: 20
-      psiSkill: 0
+      psiSkill: 5
       melee: 80
       mana: 80
     spawnUnit: STR_CHRYSSALID
@@ -1122,6 +1053,7 @@ units:
     race: STR_ANIMALS
     rank: STR_RANK_ANIMAL
     liveAlien: STR_SHARES_MEDI
+    psiWeapon: ""
     stats:
       tu: 40
       stamina: 60
@@ -1132,7 +1064,7 @@ units:
       throwing: 0
       strength: 10
       psiStrength: 20
-      psiSkill: 0
+      psiSkill: 10
       melee: 10
       mana: 80
     armor: STR_MUCKSTAR_ARMOR
@@ -1152,6 +1084,7 @@ units:
     race: STR_ANIMALS
     rank: STR_RANK_ANIMAL
     liveAlien: STR_SHARES_MEDI
+    psiWeapon: ""
     stats:
       tu: 45
       stamina: 65
@@ -1162,7 +1095,7 @@ units:
       throwing: 0
       strength: 15
       psiStrength: 20
-      psiSkill: 0
+      psiSkill: 10
       melee: 15
       mana: 80
     armor: STR_CELATID_ARMOR
@@ -1183,6 +1116,7 @@ units:
     race: STR_ROBOTS
     rank: STR_RANK_ROBOT
     liveAlien: STR_SHARES_GR
+    psiWeapon: ""
     stats:
       tu: 70
       stamina: 90
@@ -1193,8 +1127,8 @@ units:
       throwing: 0
       strength: 10
       psiStrength: 20
-      psiSkill: 0
-      melee: 45
+      psiSkill: 5
+      melee: 30
       mana: 80
     armor: STR_ROBOSPHERE_ARMOR
     standHeight: 10
@@ -1214,6 +1148,7 @@ units:
     race: STR_ROBOTS
     rank: STR_RANK_ROBOT
     liveAlien: STR_SHARES_GR
+    psiWeapon: ""
     stats:
       tu: 40
       stamina: 60
@@ -1224,14 +1159,14 @@ units:
       throwing: 0
       strength: 20
       psiStrength: 20
-      psiSkill: 0
-      melee: 45
+      psiSkill: 5
+      melee: 30
       mana: 80
     armor: STR_ROBOTREAD_ARMOR
     standHeight: 10
     kneelHeight: 10
     floatHeight: 10
-    value: 5
+    value: 6
     deathSound: 23
     moveSound: 14
     intelligence: 3
@@ -1241,10 +1176,43 @@ units:
     livingWeapon: true
     builtInWeaponSets:
       - - STR_ROBOTREAD_WEAPON
+  - type: STR_ROBOTREAD2
+    race: STR_ROBOTS
+    rank: STR_RANK_ROBOT
+    liveAlien: STR_SHARES_GR
+    psiWeapon: ""
+    stats:
+      tu: 45
+      stamina: 65
+      health: 45
+      bravery: 100
+      reactions: 70
+      firing: 70
+      throwing: 0
+      strength: 25
+      psiStrength: 20
+      psiSkill: 10
+      melee: 35
+      mana: 80
+    armor: STR_ROBOTREAD2_ARMOR
+    standHeight: 10
+    kneelHeight: 10
+    floatHeight: 10
+    value: 10
+    deathSound: 23
+    moveSound: 14
+    intelligence: 3
+    aggression: 2
+    spotter: 1
+    moraleLossWhenKilled: 75
+    livingWeapon: true
+    builtInWeaponSets:
+      - - STR_ROBOMELEE_WEAPON
   - type: STR_CYFURB
     race: STR_ROBOTS
     rank: STR_RANK_ROBOT
     liveAlien: STR_ALLOYS
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 70
@@ -1255,7 +1223,7 @@ units:
       throwing: 0
       strength: 60
       psiStrength: 20
-      psiSkill: 0
+      psiSkill: 90
       melee: 0
       mana: 80
     armor: STR_CYFURB_ARMOR
@@ -1279,6 +1247,7 @@ units:
     race: STR_ROBOTS
     rank: STR_RANK_ROBOT
     liveAlien: STR_SSP_SMG
+    psiWeapon: ""
     stats:
       tu: 25
       stamina: 10
@@ -1289,7 +1258,7 @@ units:
       throwing: 0
       strength: 10
       psiStrength: 20
-      psiSkill: 0
+      psiSkill: 20
       melee: 0
     armor: STR_DEFENSE_TURRET_AP_ARMOR
     standHeight: 14
@@ -1310,6 +1279,7 @@ units:
     race: STR_SIMULATED
     rank: STR_RANK_SIMULATED
     liveAlien: STR_IRS_SUBSIDY
+    psiWeapon: ""
     stats:
       tu: 60
       stamina: 90
@@ -1320,7 +1290,7 @@ units:
       throwing: 40
       strength: 70
       psiStrength: 20
-      psiSkill: 0
+      psiSkill: 10
       melee: 75
       mana: 25
     armor: STR_HOLOMUTON_ARMOR
@@ -1340,6 +1310,7 @@ units:
     race: STR_SIMULATED
     rank: STR_RANK_SIMULATED
     liveAlien: STR_IRS_SUBSIDY
+    psiWeapon: ""
     stats:
       tu: 50
       stamina: 80
@@ -1350,7 +1321,7 @@ units:
       throwing: 30
       strength: 15
       psiStrength: 60
-      psiSkill: 0
+      psiSkill: 10
       melee: 10
       mana: 25
     armor: STR_HOLOSECTOID_ARMOR
@@ -1369,6 +1340,7 @@ units:
     race: STR_SIMULATED
     rank: STR_RANK_SIMULATED
     liveAlien: STR_IRS_SUBSIDY
+    psiWeapon: ""
     stats:
       tu: 65
       stamina: 70
@@ -1379,7 +1351,7 @@ units:
       throwing: 30
       strength: 45
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 10
       melee: 65
       mana: 25
     armor: STR_HOLOVIPER_ARMOR
@@ -1400,6 +1372,7 @@ units:
     race: STR_RACE_CLIENT
     rank: STR_RANK_CLIENT
     civilianRecoveryType: STR_BRAND_LOYALTY
+    psiWeapon: ""
     vip: true
     ignoredByAI: true
     stats:
@@ -1413,7 +1386,7 @@ units:
       melee: 30
       strength: 15
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 30
     armor: STR_CLIENT_1_ARMOR
     standHeight: 14
@@ -1423,6 +1396,7 @@ units:
     race: STR_CLIENTS
     rank: STR_RANK_CLIENT
     civilianRecoveryType: STR_BRAND_LOYALTY
+    psiWeapon: ""
     vip: true
     stats:
       tu: 8
@@ -1435,7 +1409,7 @@ units:
       melee: 30
       strength: 15
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 30
     armor: STR_CLIENT_RR_ARMOR
     standHeight: 22
@@ -1446,6 +1420,7 @@ units:
     race: STR_CLIENTS
     rank: STR_RANK_CLIENT
     liveAlien: STR_BRAND_LOYALTY
+    psiWeapon: ""
     stats:
       tu: 65
       stamina: 35
@@ -1457,7 +1432,7 @@ units:
       melee: 30
       strength: 40
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 10
     armor: STR_CLIENT_CRAZY_ARMOR
     standHeight: 22
@@ -1475,6 +1450,7 @@ units:
     race: STR_CIVILIAN
     rank: STR_RANK_CLIENT
     civilianRecoveryType: STR_BRAND_LOYALTY
+    psiWeapon: ""
     stats:
       tu: 35
       stamina: 40
@@ -1486,7 +1462,7 @@ units:
       melee: 30
       strength: 20
       psiStrength: 30
-      psiSkill: 0
+      psiSkill: 5
       mana: 30
     armor: STR_CIVILIAN_CASUAL_M_ARMOR
     standHeight: 22

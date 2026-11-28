@@ -1513,6 +1513,9 @@ research:
         - STR_CELATID
       STR_TRG_RS_PREQ:
         - STR_ROBOSPHERE
+      STR_TRG_RT_PREQ:
+        - STR_ROBOTREAD
+        - STR_ROBOTREAD2
       STR_TRG_HS_PREQ:
         - STR_HOLOUFO_SMALL
         - STR_HOLOSECTOID
@@ -1637,6 +1640,9 @@ research:
     getOneFreeProtected:
       STR_TRG_RS_PREQ:
         - STR_ROBOSPHERE
+      STR_TRG_RT_PREQ:
+        - STR_ROBOTREAD
+        - STR_ROBOTREAD2
   - name: STR_DATA_1_IRS
     requiresBaseFunc:
       - STR_SERVICE_PORT
@@ -2000,6 +2006,22 @@ research:
   - name: STR_ROBOSPHERE_ARMOR
     dependencies:
       - STR_ROBOSPHERE
+  - name: STR_ROBOTREAD
+    unlocks:
+      - STR_ROBOTREAD_ARMOR
+    dependencies:
+      - STR_LOCK
+  - name: STR_ROBOTREAD_ARMOR
+    dependencies:
+      - STR_ROBOTREAD
+  - name: STR_ROBOTREAD2
+    unlocks:
+      - STR_ROBOTREAD2_ARMOR
+    dependencies:
+      - STR_LOCK
+  - name: STR_ROBOTREAD2_ARMOR
+    dependencies:
+      - STR_ROBOTREAD2
   - name: STR_CYFURB
     unlocks:
       - STR_CYFURB_ARMOR
@@ -2166,6 +2188,9 @@ research:
       - STR_LOCK
 # robots
   - name: STR_TRG_RS_PREQ #robosphere
+    dependencies:
+      - STR_LOCK
+  - name: STR_TRG_RT_PREQ #robotread
     dependencies:
       - STR_LOCK
 # simulated

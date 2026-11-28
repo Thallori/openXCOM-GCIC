@@ -63,6 +63,8 @@ at the end of the month, the minimum positive increase in income is set to +2000
 
 -------- misc --------
 
+sniper rifle usually require at least 80 accuracy to be better than other weapons 
+
 held shields give both front and side armour which helps mitigate the randomness of shots arriving around the 45 degree mark. otherwise shots which might look like they hit the shield can hit the less armored sides.
 
 there's no easy smoke. fire and destruction still makes plenty of smoke, but far more slowly than a grenade might. on top of that, everyone ignores 20% of the smoke. this has been done mainly to avoid the dominate strategy of throwing smoke grenades on your first turn in almost every single mission. instead, maps and crafts have been balanced without this kind of turtling in mind.

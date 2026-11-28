@@ -2456,6 +2456,32 @@ ufopaedia:
       width: 149
       height: 200
     image_id: ROBOSPHERE_CPAL
+  - id: STR_ROBOTREADS
+    requires:
+      - STR_ROBOTREAD
+    text: STR_ROBOTREADS_UP
+    section: STR_COMPETITORS_UC
+    type_id: 7
+    text_width: 160
+    rect_text:
+      x: 166
+      y: 7
+      width: 149
+      height: 200
+    image_id: ROBOTREAD_CPAL
+  - id: STR_ROBOTREAD2S
+    requires:
+      - STR_ROBOTREAD2
+    text: STR_ROBOTREAD2S_UP
+    section: STR_COMPETITORS_UC
+    type_id: 7
+    text_width: 160
+    rect_text:
+      x: 166
+      y: 7
+      width: 149
+      height: 200
+    image_id: ROBOTREAD2_CPAL
   - id: STR_CYFURBS
     requires:
       - STR_CYFURB
@@ -2630,6 +2656,18 @@ ufopaedia:
     requires:
       - STR_ROBOSPHERE_ARMOR
     text: STR_ROBOSPHERE_ARMOR_UP
+    section: STR_COMPETITORS_UC
+    type_id: 5
+  - id: STR_ROBOTREAD_ARMOR
+    requires:
+      - STR_ROBOTREAD_ARMOR
+    text: STR_ROBOTREAD_ARMOR_UP
+    section: STR_COMPETITORS_UC
+    type_id: 5
+  - id: STR_ROBOTREAD2_ARMOR
+    requires:
+      - STR_ROBOTREAD2_ARMOR
+    text: STR_ROBOTREAD2_ARMOR_UP
     section: STR_COMPETITORS_UC
     type_id: 5
   - id: STR_CYFURB_ARMOR

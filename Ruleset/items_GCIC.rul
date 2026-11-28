@@ -478,11 +478,12 @@ items:
     recover: false
   - type: STR_ROBOSPHERE_WEAPON
     categories: [STR_BUILT_INS_CATEGORY]
-    bigSprite: 175
+    bigSprite: 328
     meleeAnimation: 12
+    meleeSound: 158
     meleeHitSound: 105
     invWidth: 2
-    invHeight: 2
+    invHeight: 3
     battleType: 3
     power: 30
     damageType: 10
@@ -499,16 +500,16 @@ items:
       ToTile: 1.5
     clipSize: -1
     accuracyMelee: 100
-    tuMelee: 12
+    tuMelee: 8
     flatRate: true
     fixedWeapon: true
     recover: false
   - type: STR_ROBOTREAD_WEAPON
     categories: [STR_BUILT_INS_CATEGORY]
-    bigSprite: 328
+    bigSprite: 329
     invWidth: 2
     invHeight: 3
-    battleType: 3
+    battleType: 1
     bulletSprite: 13
     bulletSpeed: 30
     fireSound: 121
@@ -537,6 +538,27 @@ items:
       vaporParticleAmmo: |
         set particle_lifetime 4;
         return;
+  - type: STR_ROBOMELEE_WEAPON
+    categories: [STR_BUILT_INS_CATEGORY]
+    bigSprite: 330
+    meleeAnimation: 28
+    meleeSound: 158
+    meleeHitSound: 157
+    invWidth: 2
+    invHeight: 3
+    battleType: 3
+    power: 50
+    damageType: 5
+    damageAlter:
+      FireThreshold: 15
+      ArmorEffectiveness: 0.50
+      ToStun: 0.75
+    clipSize: -1
+    accuracyMelee: 100
+    tuMelee: 14
+    flatRate: true
+    fixedWeapon: true
+    recover: false
   - type: STR_CYFURB_WEAPON
     categories: [STR_BUILT_INS_CATEGORY]
     bigSprite: 60
@@ -7704,6 +7726,21 @@ items:
     invHeight: 3
     battleType: 11
     armor: 30
+  - type: STR_ROBOTREAD2_CORPSE
+    name: STR_WRECK
+    categories: [STR_DEBUG_CATEGORY]
+    recoveryPoints: 4
+    recoveryTransformations:
+      STR_SHARES_GR: [65, 35]
+      STR_ALLOYS: [1]
+    ignoreInBaseDefense: true
+    bigSprite: 331
+    floorSprite: 304
+    weight: 20
+    invWidth: 2
+    invHeight: 3
+    battleType: 11
+    armor: 100
   - type: STR_TURRETAP_CORPSE
     name: STR_WRECK
     categories: [STR_DEBUG_CATEGORY]

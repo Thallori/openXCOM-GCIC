@@ -90,6 +90,7 @@ X-Com Files/Final Mod Pack		[mod]
   Fire Extinguisher			[touchup+recolour]
   Armored Vest				[touchup+recolour]	(robin)
   Robosphere Inventory			[touchup]
+  Roboturret Inventory			[touchup]
   Bleed+Burn+Shock Icons		[touchup+recolour]
   Revolver Reload SFX			[truncate]
   Units					[none+touchup+remix]
@@ -122,8 +123,9 @@ From the Apocalypse			[mod]
   Soldier+Base Stats Background		[recolour]		(ufo)
   Medical Facility			[touchup+recolour]	(original)
   Robosphere				[touchup]		(original)
+  Roboturret				[touchup]		(original)
   Obs					[none+touchup+recolour] (original)
-   Medikit, Motion Sensor, Bite
+   Medikit, Motion Sensor, Bite, Zapper, Laser, Flamer
   Map Sprites				[recolour+remix]	(original+ufo+apoc)
    Tech, Bathroom, Walls, Floors, Furniture, Holograms, Aircars, Signs
 
@@ -172,7 +174,11 @@ Hardmode Expansion			[mod]
  bulletdesigner				[project lead]
  ohartenstein23
  Ryskeliini
-  Turret sprites			[remix]
+  Turret sprites			[remix]			(original)
+
+Noyemi K's UI Replacers			[mod]
+ Noyemi K				[author]
+  Battlescape Icons			[redraw]
 
 Kenny.nl				[site]
  SFX Set				[pack]
