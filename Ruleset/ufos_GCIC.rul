@@ -608,3 +608,58 @@ ufos:
               amount: 2
               mixed: true
               itemList: *vaultRare
+
+  - type: STR_LOSTFACTORY
+    modSprite: interception_jammed
+    battlescapeTerrainData:
+      name: STR_LOSTFACTORY
+      mapDataSets:
+        - BLANKS
+        - FLOOR_ASPHALT2
+        - FLOOR_URBAN
+        - STRUCTURE_WAREHOUSE
+        - STRUCTURE_CORRUGATED1
+        - FLOOR_INDUSTRIAL
+        - STRUCTURE_SEC1
+        - FENCE_CHAINLINK
+        - FENCE_IRON
+        - STAIRS_METAL
+        - LIGHTS_STREET1
+        - PIPES1
+        - LADDERM
+        - LADDER
+        - HOLOGRAMS2
+        - BOTS_INDUSTRY
+        - BITS_INDUSTRY
+        - BITS_CONVEYORBELT
+        - BITS_CRATES1
+        - BITS_BARRELS
+        - BITS_CONTRABAND2
+        - BITS_SERVERS
+        - COMPUTERS2
+        - COMPUTERS_HEAVY
+        - BITS_TECH
+        - ROOFS_BITS
+        - SIGNS_WARNING
+        - SIGNS_COMMERCIAL
+        - SIGNS_TECH1
+        - FENCE_ARROWS
+        - BLOCKS_PORT_CRANE
+        - BITS_SOLAR1
+      mapBlocks:
+        - name: GR_LOSTFACTORY1
+          width: 20
+          length: 20
+          items:
+            STR_ALLOYS:
+              - [2, 6, 1]
+            STR_EMPBOMB:
+              - [2, 7, 1]
+        - name: GR_LOSTFACTORY2
+          width: 20
+          length: 20
+          items:
+            STR_ALLOYS:
+              - [3, 9, 1]
+            STR_EMPBOMB:
+              - [3, 4, 0]

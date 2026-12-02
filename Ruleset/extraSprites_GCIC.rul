@@ -274,6 +274,9 @@ extraSprites:
       329: Resources/Items/Builtins/robolaser_bigob.png
       330: Resources/Items/Builtins/roboflamer_bigob.png
       331: Resources/Factions/Robots/robotread_bigob_alloy.png
+      332: Resources/Items/Martial/knuckleduster_bigob.png
+      333: Resources/Items/Electric/empbomb_bigob.png
+      334: Resources/UI/Voids/null_hand.png
       900: Resources/temp_bigob.png
 
   - type: FLOOROB.PCK
@@ -482,6 +485,8 @@ extraSprites:
       302: Resources/Items/Explosives/phxnecklace_floorob.png
       303: Resources/Factions/Robots/robotread_floorob.png
       304: Resources/Factions/Robots/robotread_floorob_alloy.png
+      305: Resources/Items/Martial/knuckleduster_floorob.png
+      306: Resources/Items/Electric/empbomb_floorob.png
       900: Resources/temp_floorob.png
 
   - type: HANDOB.PCK
@@ -571,12 +576,15 @@ extraSprites:
       752: Resources/Items/Electric/expandablebaton_handob.png
       800: Resources/Items/Materials/champagne_handob.png
       808: Resources/Items/Explosives/phxnecklace_handob.png
+      816: Resources/Items/Martial/knuckleduster_handob.png
+      824: Resources/Items/Electric/empbomb_handob.png
       900: Resources/temp_handob.png
 
   - type: SPICONS.DAT
     width: 32
     height: 24
-    files:  
+    files:
+      0: Resources/UI/spicon_cubelaunch.png
       108: Resources/UI/spicon_electrobolt.png
 
   - type: BASEBITS.PCK
@@ -652,6 +660,7 @@ extraSprites:
       80: Resources/Animations/Explosions/grey_skull.png
       88: Resources/Animations/Explosions/green_skull.png
       96: Resources/Animations/Explosions/flames.png
+      104: Resources/Animations/Explosions/electric.png
   - type: SMOKE.PCK
     height: 80
     width: 160
@@ -710,6 +719,7 @@ extraSprites:
       910: Resources/Animations/Projectiles/laseryellowbig_bullet.png
       945: Resources/Animations/Projectiles/gel_bullet.png
       980: Resources/Animations/Projectiles/arrow_bullet.png
+      1015: Resources/Animations/Projectiles/cube_bullet.png
 #paperdolls
 # human
   - typeSingle: HUMAN__2__F0_SHELL

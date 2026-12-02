@@ -114,6 +114,24 @@ items:
     fixedWeapon: true
     defaultInventorySlot: STR_QD_SLOT
     recover: false
+  - type: STR_NULL_QD_SLOT
+    categories: [STR_VOIDS_CATEGORY]
+    weight: 0
+    bigSprite: 134
+    invWidth: 1
+    invHeight: 2
+    fixedWeapon: true
+    defaultInventorySlot: STR_QD_SLOT
+    recover: false
+  - type: STR_NULL_LHAND
+    categories: [STR_VOIDS_CATEGORY]
+    weight: 0
+    bigSprite: 334
+    invWidth: 2
+    invHeight: 3
+    fixedWeapon: true
+    defaultInventorySlot: STR_LEFT_HAND
+    recover: false
 #weapons
 # built-ins
   - type: STR_UNARMED
@@ -478,6 +496,7 @@ items:
     recover: false
   - type: STR_ROBOSPHERE_WEAPON
     categories: [STR_BUILT_INS_CATEGORY]
+    weight: 0
     bigSprite: 328
     meleeAnimation: 12
     meleeSound: 158
@@ -506,6 +525,7 @@ items:
     recover: false
   - type: STR_ROBOTREAD_WEAPON
     categories: [STR_BUILT_INS_CATEGORY]
+    weight: 0
     bigSprite: 329
     invWidth: 2
     invHeight: 3
@@ -540,6 +560,7 @@ items:
         return;
   - type: STR_ROBOMELEE_WEAPON
     categories: [STR_BUILT_INS_CATEGORY]
+    weight: 0
     bigSprite: 330
     meleeAnimation: 28
     meleeSound: 158
@@ -561,6 +582,7 @@ items:
     recover: false
   - type: STR_CYFURB_WEAPON
     categories: [STR_BUILT_INS_CATEGORY]
+    weight: 0
     bigSprite: 60
     floorSprite: 31
     handSprite: 104
@@ -575,7 +597,6 @@ items:
     battleType: 1
     invWidth: 2
     invHeight: 3
-    weight: 0
     damageType: 5
     power: 20
     damageAlter:
@@ -594,6 +615,7 @@ items:
 
   - type: STR_TURRET_AP_WEAPON
     categories: [STR_BUILT_INS_CATEGORY]
+    weight: 0
     bigSprite: 256
     bulletSprite: 16
     bulletSpeed: 15
@@ -603,7 +625,6 @@ items:
     invWidth: 2
     invHeight: 3
     battleType: 1
-    weight: 0
     confSnap:
       shots: 2
       shortName: STR_SNAP_MULTIPLE_SHORT
@@ -753,6 +774,73 @@ items:
     fixedWeapon: true
     fixedWeaponShow: true
     recover: false
+# pets
+  - type: STR_PET_ROBOSPHERE
+    categories: [STR_HWP_CATEGORY]
+    weight: 0
+    size: 1
+    transferTime: 4
+    bigSprite: 328
+    meleeAnimation: 12
+    meleeSound: 158
+    meleeHitSound: 105
+    invWidth: 2
+    invHeight: 3
+    battleType: 3
+    power: 30
+    damageType: 10
+    damageAlter:
+      RandomType: 9
+      ToArmorPre: 0.05
+      ToTime: 2.0
+      ToHealth: 0.35
+      ToStun: 1.0
+      RandomStun: false
+      IgnoreSelfDestruct: true
+      IgnorePainImmunity: true
+      FireThreshold: 25
+      ToTile: 1.5
+    clipSize: -1
+    accuracyMelee: 100
+    tuMelee: 8
+    flatRate: true
+    fixedWeapon: true
+  - type: STR_PET_ROBOTREAD
+    categories: [STR_HWP_CATEGORY]
+    weight: 0
+    size: 1
+    transferTime: 4
+    bigSprite: 329
+    invWidth: 2
+    invHeight: 3
+    battleType: 1
+    bulletSprite: 13
+    bulletSpeed: 30
+    fireSound: 121
+    hitSound: 19
+    hitAnimation: 36
+    power: 25
+    damageType: 4
+    damageAlter:
+      ToWound: 0.025
+      RandomWound: false
+      FireThreshold: 38
+      ToTile: 0.80
+    clipSize: -1
+    accuracySnap: 50
+    accuracyAimed: 100
+    tuSnap: 30
+    tuAimed: 45
+    snapRange: 10
+    aimRange: 20
+    fixedWeapon: true
+    vaporColorSurface: 2
+    vaporDensitySurface: 2
+    vaporProbabilitySurface: 100
+    scripts:
+      vaporParticleAmmo: |
+        set particle_lifetime 4;
+        return;
 # p2p
   - type: STR_BUSBOX_PISTOL
     categories: [STR_UNLICENSED_CATEGORY, STR_INFILTRATION_CATEGORY, STR_PISTOLS_CATEGORY]
@@ -2598,7 +2686,7 @@ items:
     handSprite: 248
     bulletSprite: 11
     bulletSpeed: 30
-    fireSound: 11
+    fireSound: 159
     hitSound: 19
     hitAnimation: 66
     invWidth: 1
@@ -2711,7 +2799,7 @@ items:
     handSprite: 312
     bulletSprite: 11
     bulletSpeed: 60
-    fireSound: 11
+    fireSound: 159
     hitSound: 19
     hitAnimation: -1
     invWidth: 2
@@ -2827,7 +2915,7 @@ items:
     floorSprite: 127
     handSprite: 256
     bulletSprite: 11
-    fireSound: 11
+    fireSound: 159
     hitSound: 19
     hitAnimation: 36
     invWidth: 1
@@ -3364,7 +3452,7 @@ items:
     bigSprite: 228
     floorSprite: 207
     handSprite: 504
-    fireSound: 11
+    fireSound: 159
     bulletSprite: 13
     bulletSpeed: 30
     hitSound: 19
@@ -3424,7 +3512,7 @@ items:
     handSprite: 496
     bulletSprite: 13
     bulletSpeed: 30
-    fireSound: 11
+    fireSound: 159
     reloadSound: 125
     invWidth: 1
     invHeight: 3
@@ -3720,7 +3808,7 @@ items:
     handSprite: 600
     bulletSprite: 13
     bulletSpeed: 60
-    fireSound: 11
+    fireSound: 159
     hitSound: 19
     hitAnimation: -1
     invWidth: 2
@@ -3782,7 +3870,7 @@ items:
     handSprite: 592
     bulletSprite: 13
     bulletSpeed: 60
-    fireSound: 11
+    fireSound: 159
     reloadSound: 125
     invWidth: 2
     invHeight: 3
@@ -4421,11 +4509,114 @@ items:
       FixRadius: 4
       TileDamageMethod: 2
     fuseType: -2
-    tuPrime: 15
-    tuUnprime: 10
-    tuThrow: 25
+    tuPrime: 40
     throwRange: 2
     attraction: 10
+    ignoreInCraftEquip: true
+
+  - type: STR_EMPBOMB
+    ufopediaType: STR_EMPBOMB_FAKE
+    categories: [STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_SPORT_CATEGORY, STR_TOOLS_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY, STR_PSI_CATEGORY]
+    requiresBuy:
+      - STR_TODO
+      - STR_EMPBOMB
+    size: 0.1
+    costBuy: 15999
+    costSell: 4000
+    transferTime: 12
+    specialIconSprite: 0
+    bigSprite: 333
+    floorSprite: 306
+    handSprite: 824
+    bulletSprite: 29
+    bulletSpeed: -4
+    hitAnimation: 104
+    explosionHitSound: 160
+    fireSound: 161
+    vaporColorSurface: 6
+    vaporDensitySurface: 1
+    vaporProbabilitySurface: 50
+    battleType: 1
+    weight: 4
+    clipSize: 1
+    power: 35
+    damageType: 10
+    damageAlter:
+      RandomType: 9
+      FixRadius: 5
+      RadiusReduction: 6
+      ToWound: 0.0
+      RandomWound: false
+      ToHealth: 0.35
+      ToStun: 1.0
+      RandomStun: false
+      IgnoreSelfDestruct: true
+      IgnorePainImmunity: true
+      ArmorEffectiveness: 0.80
+      TileDamageMethod: 2
+      ToTile: 0.15
+    experienceTrainingMode: 26
+    waypoints: 4
+    tuAimed: 60
+    costAimed:
+      mana: 5
+    accuracyAimed: 150
+    accuracyMultiplier:
+      psiSkill: 0.5
+      psiStrength: 0.5
+    maxRange: 20
+    aimRange: 8
+    dropoff: 1
+    spawnItem: STR_EMPBOMB
+    attraction: 20
+    armor: 40
+  - type: STR_EMPBOMB_FAKE
+    categories: [STR_DEBUG_CATEGORY, STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_SPORT_CATEGORY, STR_TOOLS_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY]
+    requiresBuy:
+      - STR_DEBUG
+      - STR_TODO
+      - STR_EMPBOMB
+    size: 0.1
+    costBuy: 5999
+    costSell: 1500
+    transferTime: 4
+    bigSprite: 333
+    floorSprite: 306
+    handSprite: 824
+    hitAnimation: 104
+    explosionHitSound: 160
+    battleType: 4
+    weight: 4
+    power: 35
+    damageType: 10
+    damageAlter:
+      RandomType: 9
+      FixRadius: 5
+      ToWound: 0.0
+      RandomWound: false
+      ToHealth: 0.35
+      ToStun: 1.0
+      RandomStun: false
+      IgnoreSelfDestruct: true
+      IgnorePainImmunity: true
+      ArmorEffectiveness: 0.80
+      TileDamageMethod: 2
+      ToTile: 0.15
+    fuseType: -2
+    waypoints: 3
+    tuPrime: 60
+    accuracyThrow: 150
+    throwMultiplier:
+      psiSkill: 0.75
+      psiStrength: 0.25
+    underwaterThrowDropoffRange: 8
+    throwDropoffRange: 12
+    throwDropoff: 4
+    costThrow:
+      mana: 5
+    spawnItem: STR_EMPBOMB
+    attraction: 20
+    armor: 40
     ignoreInCraftEquip: true
 
   - type: STR_PIPEBOMB
@@ -4564,7 +4755,7 @@ items:
     armor: 60
 
   - type: STR_ELERIUM_BOMB
-    categories: [STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY]
+    categories: [STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_SPORT_CATEGORY, STR_TOOLS_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY]
     specialType: 150
     recoveryPoints: 5
     size: 0.1
@@ -4596,6 +4787,51 @@ items:
     attraction: 50
     armor: 120
 #non-guns
+  - type: STR_KNUCKLEDUSTER
+    categories: [STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_INFILTRATION_CATEGORY, STR_MELEE_CATEGORY]
+    requiresBuy:
+      - STR_VENDOR_P2P
+      - STR_KNUCKLEDUSTER
+    size: 0.1
+    costBuy: 19
+    costSell: 5
+    transferTime: 4
+    bigSprite: 332
+    floorSprite: 305
+    handSprite: 816
+    meleeHitSound: 100
+    meleeAnimation: 0
+    invWidth: 1
+    invHeight: 1
+    battleType: 3
+    weight: 3
+    power: 8
+    damageBonus:
+      strength: 0.3
+      melee: 0.2
+      reactions: 0.1
+    damageType: 3
+    damageAlter:
+      RandomType: 8
+      ToTime: 2.0
+      ToStun: 1.0
+      ToTile: 0.35
+      FixRadius: 0
+      TileDamageMethod: 1
+    clipSize: -1
+    accuracyMelee: 100
+    meleeMultiplier:
+      melee: 1.0
+    confMelee:
+      name: STR_PUNCH
+    costMelee:
+      time: 8
+      energy: 2
+    flatRate: true
+    experienceTrainingMode: 13
+    attraction: 10
+    armor: 50
+
   - type: STR_STL_KNIFE
     categories: [STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_INFILTRATION_CATEGORY, STR_MELEE_CATEGORY]
     requiresBuy:
@@ -5654,7 +5890,7 @@ items:
     arcingShot: true
     compatibleAmmo:
       - STR_ELECTRIC_NAILER_AMMO
-    accuracySnap: 70
+    accuracySnap: 40
     accuracyMultiplier:
       reactions: 1.0
       flatHundred: 0.50
@@ -5720,8 +5956,8 @@ items:
     arcingShot: true
     compatibleAmmo:
       - STR_BOLT_CANNON_AMMO
-    accuracySnap: 70
-    accuracyAimed: 110
+    accuracySnap: 35
+    accuracyAimed: 70
     accuracyMultiplier:
       throwing: 1.0
       flatHundred: 0.50
@@ -5790,8 +6026,8 @@ items:
     compatibleAmmo:
       - STR_KNOCK_FLARE_AMMO
       - STR_KNOCK_BOLT_AMMO
-    accuracySnap: 75
-    accuracyAimed: 115
+    accuracySnap: 45
+    accuracyAimed: 75
     accuracyMultiplier:
       throwing: 1.0
       flatHundred: 0.50
@@ -7396,6 +7632,29 @@ items:
     recoveryTransformations:
       STR_AG_UNIT: [1]
     armor: 50
+# pets
+  - type: STR_PET_ROBOSPHERE_CORPSE
+    name: STR_WRECK
+    categories: [STR_DEBUG_CATEGORY]
+    recoveryTransformations:
+      STR_AG_UNIT: [1]
+    bigSprite: 189
+    floorSprite: 176
+    weight: 12
+    invWidth: 2
+    invHeight: 2
+    battleType: 11
+    armor: 30
+  - type: STR_PET_ROBOTREAD_CORPSE
+    name: STR_WRECK
+    categories: [STR_DEBUG_CATEGORY]
+    bigSprite: 327
+    floorSprite: 303
+    weight: 20
+    invWidth: 2
+    invHeight: 3
+    battleType: 11
+    armor: 30
 #targets
 # ironsights
   - type: STR_BOOSTER_PRIVATE

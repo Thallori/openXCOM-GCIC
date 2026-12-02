@@ -15,7 +15,7 @@ crafts:
     radarRange: 200
     radarChance: 80
     soldiers: 8
-    vehicles: 2
+    vehicles: 8
     maxSmallUnits: 8
     maxLargeUnits: 2
     costBuy: 49999
@@ -65,6 +65,7 @@ crafts:
     radarRange: 200
     radarChance: 80
     soldiers: 3
+    vehicles: 3
     maxSmallUnits: 3
     maxLargeUnits: 0
     costBuy: 29999
@@ -111,6 +112,7 @@ crafts:
     radarRange: 200
     radarChance: 80
     soldiers: 2
+    vehicles: 2
     maxSmallUnits: 2
     maxLargeUnits: 0
     costBuy: 119999
@@ -161,7 +163,7 @@ crafts:
     radarRange: 200
     radarChance: 80
     soldiers: 6
-    vehicles: 1
+    vehicles: 6
     maxSmallUnits: 6
     maxLargeUnits: 1
     costBuy: 199999
@@ -213,7 +215,7 @@ crafts:
     radarRange: 200
     radarChance: 80
     soldiers: 4
-    vehicles: 1
+    vehicles: 4
     maxSmallUnits: 4
     maxLargeUnits: 1
     costBuy: 7999

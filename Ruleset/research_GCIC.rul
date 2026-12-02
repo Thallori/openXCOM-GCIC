@@ -230,6 +230,16 @@ research:
     disables:
       - STR_PGM_LOCK
 
+  - name: STR_PGM2_LOCK
+    dependencies:
+      - STR_GR_MISSIONS
+      - STR_TRG_RS_PREQ
+  - name: STR_GR_MISSIONS2
+    dependencies:
+      - STR_LOCK
+    disables:
+      - STR_PGM2_LOCK
+
   - name: STR_PSM_LOCK
     dependencies:
       - STR_SEC_LICENSE_ITEM
@@ -317,6 +327,19 @@ research:
     disables:
       - STR_LDT_LOCK
 
+  - name: STR_LBOT1_LOCK
+    dependencies:
+      - STR_SHARES_GR
+      - STR_GR_MISSIONS2
+  - name: STR_LBOT1_ITEM
+    dependencies:
+      - STR_LOCK
+    unlocks:
+      - STR_PET_GR_SPHERE
+      - STR_PET_GR_TREAD
+    disables:
+      - STR_LBOT1_LOCK
+
   - name: STR_LLC_LOCK
     dependencies:
       - STR_SHARES_SSP
@@ -398,6 +421,9 @@ research:
     dependencies:
       - STR_LOCK
   - name: STR_DEEP_AUTOPSY
+    dependencies:
+      - STR_LOCK
+  - name: STR_FLOATER_AUTOPSY
     dependencies:
       - STR_LOCK
   - name: STR_RANDOMDIALOGUE1
@@ -818,6 +844,13 @@ research:
   - name: STR_AQUAVEST_DRONE_ARMOR
     needItem: true
     cost: 5
+
+  - name: STR_PET_GR_SPHERE
+    dependencies:
+      - STR_LBOT1_ITEM
+  - name: STR_PET_GR_TREAD
+    dependencies:
+      - STR_LBOT1_ITEM
 #equipment
 # p2p
   - name: STR_BUSBOX_PISTOL
@@ -1091,6 +1124,11 @@ research:
     cost: 5
     unlocks:
       - STR_RD_PREQ
+  - name: STR_EMPBOMB
+    needItem: true
+    cost: 10
+    unlocks:
+      - STR_EMP_PREQ
   - name: STR_PIPEBOMB
     needItem: true
     cost: 5
@@ -1107,6 +1145,9 @@ research:
     needItem: true
     cost: 5
 #non-gun
+  - name: STR_KNUCKLEDUSTER
+    needItem: true
+    cost: 5
   - name: STR_STL_KNIFE
   - name: STR_WRENCH
   - name: STR_SLEDGEHAMMER
@@ -1465,6 +1506,8 @@ research:
         - STR_BARREL_MOTAR
         - STR_WINDLASS_LAUNCHER
         - STR_DISPOSABLE_LASER_CANNON
+      STR_TRG_HIT_PREQ:
+        - STR_DARTROPE
       STR_TRG_FL_PREQ:
         - STR_FREELANCER_PRIVATE
         - STR_DART_PISTOL
@@ -1515,7 +1558,6 @@ research:
         - STR_ROBOSPHERE
       STR_TRG_RT_PREQ:
         - STR_ROBOTREAD
-        - STR_ROBOTREAD2
       STR_TRG_HS_PREQ:
         - STR_HOLOUFO_SMALL
         - STR_HOLOSECTOID
@@ -1642,7 +1684,6 @@ research:
         - STR_ROBOSPHERE
       STR_TRG_RT_PREQ:
         - STR_ROBOTREAD
-        - STR_ROBOTREAD2
   - name: STR_DATA_1_IRS
     requiresBaseFunc:
       - STR_SERVICE_PORT
@@ -1684,20 +1725,24 @@ research:
         - STR_XN_LASER_SNIPER
         - STR_XN_LASER_MG
         - STR_XN_LASER_CANNON
+        - STR_ALIEN_PLASMA_PISTOL
         - STR_SECRETDIALOGUE1
     getOneFreeProtected:
-      STR_TRG_HIT_PREQ:
-        - STR_HITTER_PRIVATE
-        - STR_UFO_AIRCAR_IRON2
-        - STR_OLD_GAUSS_SNIPER
-        - STR_DARTROPE
-      STR_TRG_CYFURB_PREQ:
-        - STR_CYFURB
       STR_MEDI_MISSIONS:
         - STR_HYBRID_AUTOPSY
         - STR_HUMAN_AUTOPSY
         - STR_SHARK_AUTOPSY
         - STR_DEEP_AUTOPSY
+        - STR_FLOATER_AUTOPSY
+      STR_TRG_HIT_PREQ:
+        - STR_HITTER_PRIVATE
+        - STR_UFO_AIRCAR_IRON2
+        - STR_OLD_GAUSS_SNIPER
+      STR_TRG_CYFURB_PREQ:
+        - STR_CYFURB
+      STR_TRG_RT_PREQ:
+        - STR_ROBOTREAD2
+        - STR_EMPBOMB
 
   - name: STR_DATA_2_IRONEYES
     requiresBaseFunc:
@@ -2114,6 +2159,9 @@ research:
     dependencies:
       - STR_LOCK
   - name: STR_RD_PREQ #redox
+    dependencies:
+      - STR_LOCK
+  - name: STR_EMP_PREQ #emp
     dependencies:
       - STR_LOCK
   - name: STR_LC_PREQ #laser construction

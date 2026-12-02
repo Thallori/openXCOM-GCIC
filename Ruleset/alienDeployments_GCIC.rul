@@ -213,11 +213,11 @@
             - STR_BOUNTY_1
           -
             - STR_DISPOSABLE_SMG
-            - STR_STL_KNIFE
+            - STR_KNUCKLEDUSTER
             - STR_BOUNTY_1
           -
             - STR_DISPOSABLE_SMG
-            - STR_STL_KNIFE
+            - STR_KNUCKLEDUSTER
             - STR_BOUNTY_1
           -
             - STR_STL_KNIFE
@@ -528,14 +528,14 @@
             - STR_COMBALL_AMMO
             - STR_COMBALL_AMMO
             - STR_COMBALL_AMMO
-            - STR_STL_KNIFE
+            - STR_KNUCKLEDUSTER
             - STR_BOUNTY_1
           -
             - STR_BUSBOX_PISTOL
             - STR_COMBALL_AMMO
             - STR_COMBALL_AMMO
             - STR_COMBALL_AMMO
-            - STR_STL_KNIFE
+            - STR_KNUCKLEDUSTER
             - STR_BOUNTY_1
           -
             - STR_9MM_PISTOL
@@ -683,57 +683,32 @@
         medQty: 2
         highQty: 3
         dQty: 1
+        extraRandomItems:
+          - [STR_STIM_INHALER, STR_STIM_INHALER2, STR_STIM_INHALER3, STR_BLANK_ITEM]
+          - [STR_STIM_INHALER, STR_STIM_INHALER2, STR_STIM_INHALER3, STR_BLANK_ITEM]
+          - [STR_STIM_INHALER, STR_STIM_INHALER2, STR_STIM_INHALER3, STR_BLANK_ITEM, STR_BLANK_ITEM, STR_BLANK_ITEM, STR_BLANK_ITEM, STR_BLANK_ITEM, STR_BLANK_ITEM]
+          - [STR_PERSONAL_DATA, STR_PERSONAL_DATA, STR_BLANK_ITEM]
         itemSets: &cybercrazy
           -
             - STR_STL_KNIFE
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
           -
             - STR_STL_KNIFE
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
           -
             - STR_GOLFWEDGE
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
           -
             - STR_GOLFDRIVER
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
           -
             - STR_WRENCH
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
           -
             - STR_WRENCH
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
           -
             - STR_SLEDGEHAMMER
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
           -
             - STR_SLEDGEHAMMER
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
           -
             - STR_SLEDGEHAMMER
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
           -
             - STR_SLEDGEHAMMER
-            - STR_STIM_INHALER
-            - STR_STIM_INHALER
-            - STR_PERSONAL_DATA
 
   - type: STR_RESCUE_1_DRONES2
     isHidden: true
@@ -1032,10 +1007,10 @@
             - STR_9MM_RIFLE_AMMO
           -
             - STR_DISPOSABLE_SMG
-            - STR_STL_KNIFE
+            - STR_KNUCKLEDUSTER
           -
             - STR_DISPOSABLE_SMG
-            - STR_STL_KNIFE
+            - STR_KNUCKLEDUSTER
           -
             - STR_STL_KNIFE
             - STR_MOLOTOV
@@ -1740,10 +1715,10 @@
             - STR_SKULLJACK
           -
             - STR_GOLFWEDGE
-            - STR_SKULLJACK
+            - STR_EMPBOMB
           -
             - STR_GOLFDRIVER
-            - STR_SKULLJACK
+            - STR_EMPBOMB
           -
             - STR_MARSBALL
             - STR_SKULLJACK
@@ -2423,40 +2398,40 @@
       music: BLOOD_INTRO
       palette: 0
     unlockedResearch: STR_TRG_RT_PREQ
+    customUfo: STR_LOSTFACTORY
+    forcePercentageOutsideUfo: true
     terrains:
       - INDUSTRIAL
     music:
       - BLOOD2
     data:
-      - alienRank: 0
-        lowQty: 2
-        medQty: 2
-        highQty: 3
-        dQty: 2
-        percentageOutsideUfo: 50
-        itemSets: *AnchorEmptyInventory
-      - alienRank: 2
-        lowQty: 1
-        medQty: 1
-        highQty: 2
-        dQty: 2
-        percentageOutsideUfo: 50
-        itemSets: *AnchorEmptyInventory
       - alienRank: 3
         lowQty: 1
         medQty: 1
         highQty: 1
         dQty: 0
         percentageOutsideUfo: 0
-        extraRandomItems:
-          - [STR_ALLOYS]
+        itemSets: *AnchorEmptyInventory
+      - alienRank: 2
+        lowQty: 2
+        medQty: 2
+        highQty: 3
+        dQty: 2
+        percentageOutsideUfo: 40
+        itemSets: *AnchorEmptyInventory
+      - alienRank: 0
+        lowQty: 2
+        medQty: 2
+        highQty: 3
+        dQty: 2
+        percentageOutsideUfo: 40
         itemSets: *AnchorEmptyInventory
       - alienRank: 4
         lowQty: 1
         medQty: 1
         highQty: 1
         dQty: 0
-        percentageOutsideUfo: 0
+        percentageOutsideUfo: 100
         customUnitType: STR_SKIPTRACER_PUBLIC
         extraRandomItems:
           - [STR_SECRET_DATA]
@@ -2517,7 +2492,7 @@
             - STR_DISPOSABLE_SMG
             - STR_SONIC_PROBE
             - STR_BOUNTY_1
-        
+
   - type: STR_SSP_UNDERCOVER_1
     width: 60
     length: 60
@@ -2623,7 +2598,7 @@
             - STR_COMBALL_AMMO
             - STR_COMBALL_AMMO
             - STR_COMBALL_AMMO
-            - STR_STL_KNIFE
+            - STR_KNUCKLEDUSTER
             - STR_BOUNTY_1
           -
             - STR_9MM_PISTOL

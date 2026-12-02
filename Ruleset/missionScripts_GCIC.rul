@@ -782,6 +782,7 @@ missionScripts:
   - type: GR1a
     researchTriggers:
       STR_GR_MISSIONS: true
+      STR_GR_MISSIONS2: false
     missionWeights:
       0:
         STR_GR_INDUSTRIAL_1: 100
@@ -807,6 +808,39 @@ missionScripts:
     missionWeights:
       0:
         STR_GR_INDUSTRIAL_1: 100
+    regionWeights: *PopDenseNoDesert
+    useTable: false
+    startDelay: 30
+    randomDelay: 43170
+
+  - type: GR2a
+    researchTriggers:
+      STR_GR_MISSIONS2: true
+    missionWeights:
+      0:
+        STR_GR_INDUSTRIAL_2: 100
+    regionWeights: *PopDenseNoDesert
+    useTable: false
+    startDelay: 30
+    randomDelay: 43170
+  - type: GR2b
+    researchTriggers:
+      STR_GR_MISSIONS2: true
+    executionOdds: 22
+    missionWeights:
+      0:
+        STR_GR_INDUSTRIAL_2: 100
+    regionWeights: *PopDenseNoDesert
+    useTable: false
+    startDelay: 30
+    randomDelay: 43170
+  - type: GR2c
+    researchTriggers:
+      STR_GR_MISSIONS2: true
+    executionOdds: 8
+    missionWeights:
+      0:
+        STR_GR_INDUSTRIAL_2: 100
     regionWeights: *PopDenseNoDesert
     useTable: false
     startDelay: 30

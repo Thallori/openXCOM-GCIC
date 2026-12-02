@@ -454,6 +454,14 @@ ufopaedia:
     type_id: 7
     text_width: 180
     image_id: VENDOR_BUILDER_CPAL
+  - id: STR_GR_MISSIONS2
+    requires:
+      - STR_GR_MISSIONS2
+    text: STR_GR_MISSIONS2_UP
+    section: STR_OPERATIONS_UC
+    type_id: 7
+    text_width: 180
+    image_id: VENDOR_BUILDER_CPAL
   - id: STR_SSP_MISSIONS
     requires:
       - STR_SSP_MISSIONS
@@ -1010,6 +1018,53 @@ ufopaedia:
     type_id: 7
     text_width: 180
     image_id: ARMOR_AQUAVESTSHIELD_CPAL
+
+  - id: STR_PET_ROBOSPHERE
+    type_id: 19
+    section: STR_DRONES_UC
+    requires:
+      - STR_TODO
+    unit_mode: 1
+    image_id: BACK10.SCR
+    rect_stats:
+      x: 10
+      y: 48
+      width: 160
+      height: 96
+    rect_armor:
+      x: 180
+      y: 48
+      width: 130
+      height: 40
+    rect_text:
+      x: 10
+      y: 146
+      width: 300
+      height: 48
+    text: STR_PET_ROBOSPHERE_UP
+  - id: STR_PET_ROBOTREAD
+    type_id: 19
+    section: STR_DRONES_UC
+    requires:
+      - STR_TODO
+    unit_mode: 1
+    image_id: BACK10.SCR
+    rect_stats:
+      x: 10
+      y: 48
+      width: 160
+      height: 96
+    rect_armor:
+      x: 180
+      y: 48
+      width: 130
+      height: 40
+    rect_text:
+      x: 10
+      y: 146
+      width: 300
+      height: 48
+    text: STR_PET_ROBOTREAD_UP
 # builtins
   - id: STR_UNARMED
     requires:
@@ -1532,6 +1587,14 @@ ufopaedia:
     section: STR_EQUIPMENT_UC
     type_id: 4
 
+  - id: STR_EMPBOMB_FAKE
+    title: STR_EMPBOMB
+    requires:
+      - STR_EMPBOMB
+    text: STR_EMPBOMB_UP
+    section: STR_EQUIPMENT_UC
+    type_id: 4
+
   - id: STR_PIPEBOMB
     requires:
       - STR_PIPEBOMB
@@ -1564,6 +1627,12 @@ ufopaedia:
     section: STR_EQUIPMENT_UC
     type_id: 4
 # non-guns
+  - id: STR_KNUCKLEDUSTER
+    requires:
+      - STR_KNUCKLEDUSTER
+    text: STR_KNUCKLEDUSTER_UP
+    section: STR_EQUIPMENT_UC
+    type_id: 4
   - id: STR_STL_KNIFE
     text: STR_STL_KNIFE_UP
     section: STR_EQUIPMENT_UC

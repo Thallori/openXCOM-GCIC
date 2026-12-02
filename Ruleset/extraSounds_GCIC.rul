@@ -91,6 +91,9 @@ extraSounds:
       156: Resources/Sounds/Fire/shotgun_fire_low.wav
       157: Resources/Sounds/Impacts/plasmacutter_hit.wav
       158: Resources/Sounds/Fire/meleetech_fire.wav
+      159: Resources/Sounds/Fire/laser_fire.wav
+      160: Resources/Sounds/Impacts/electroshock_hit.wav
+      161: Resources/Sounds/waypoints_tech.wav
 
   - type: GEO.CAT
     files:

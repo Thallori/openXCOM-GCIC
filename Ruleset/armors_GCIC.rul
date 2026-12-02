@@ -182,7 +182,7 @@ armors:
     corpseBattle:
       - STR_PLEX_DRONE_FLOATER_CORPSE
     movementType: 1
-    moveCost:
+    moveCost: &FlyingAndClimbingFloater
       runPercent: [75, 100]
       flyRunPercent: [75, 100]
       flyUpPercent: [100, 50]
@@ -354,12 +354,7 @@ armors:
     corpseBattle:
       - STR_BELLHOP_DRONE_FLOATER_CORPSE
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     moveSound: 15
     visibilityAtDark: 8
     units:
@@ -535,12 +530,7 @@ armors:
       - STR_GCIC_DRONE_FLOATER_CORPSE
     storeItem: STR_GCIC_DRONE_ARMOR
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     moveSound: 15
     visibilityAtDark: 8
     units:
@@ -744,12 +734,7 @@ armors:
       - STR_GCICVEST_DRONE_FLOATER_CORPSE
     storeItem: STR_GCIC_DRONE_ARMOR
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     builtInWeapons:
       - STR_NULL_LEFT_SHOULDER
       - STR_NULL_RIGHT_SHOULDER
@@ -884,12 +869,7 @@ armors:
     corpseBattle:
       - STR_DURA_DRONE_FLOATER_CORPSE
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     moveSound: 15
     storeItem: STR_DURA_DRONE_ARMOR
     visibilityAtDark: 8
@@ -1065,12 +1045,7 @@ armors:
     corpseBattle:
       - STR_SKELE_DRONE_FLOATER_CORPSE
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     moveSound: 15
     visibilityAtDark: 8
     units:
@@ -1239,12 +1214,7 @@ armors:
     corpseBattle:
       - STR_LJACK_DRONE_FLOATER_CORPSE
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     moveSound: 15
     visibilityAtDark: 8
     units:
@@ -1381,12 +1351,7 @@ armors:
     corpseBattle:
       - STR_AQUAVEST_DRONE_FLOATER_CORPSE
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     moveSound: 15
     visibilityAtDark: 8
     units:
@@ -1531,12 +1496,7 @@ armors:
     corpseBattle:
       - STR_AQUAVEST_DRONE_FLOATER_CORPSE
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     moveSound: 15
     visibilityAtDark: 8
     units:
@@ -1557,9 +1517,10 @@ armors:
     zombiImmune: true
     drawingRoutine: 4
     movementType: 1
-    moveCost:
+    moveCost: &FlyingAndClimbing
       flyUpPercent: [100, 50]
       flyDownPercent: [50, 0]
+      climbDownPercent: [50, 0]
     moveSound: 40
     visibilityAtDark: 9
     personalLight: 13
@@ -1589,7 +1550,6 @@ armors:
     psiDefence: *PsiDefenseTypical
     recovery:
       time: *TimeRecoveryTypical
-      stun: *StunRecoveryTypical
       energy: *EnergyRecoveryTypical
       morale: *MoraleRecoveryTypical
       mana: *ManaRecoveryTypical
@@ -1597,6 +1557,77 @@ armors:
       - STR_PILOT
     overKill: 1.5
     loftempsSet: [ 3 ]
+#pets
+  - type: STR_PET_ROBOSPHERE_ARMOR
+    ufopediaType: STR_PET_ROBOSPHERE
+    spriteInv: ROBOSPHERE.SPK
+    spriteSheet: ROBOSPHERE.PCK
+    corpseBattle:
+      - STR_PET_ROBOSPHERE_CORPSE
+    builtInWeapons:
+      - STR_NULL_LEFT_LEG
+      - STR_NULL_RIGHT_LEG
+      - STR_NULL_LEFT_SHOULDER
+      - STR_NULL_RIGHT_SHOULDER
+      - STR_NULL_BACK_PACK
+      - STR_NULL_BELT
+      - STR_NULL_LHAND
+    createsMeleeThreat: false
+    allowsKneeling: false
+    bleedImmune: true
+    zombiImmune: true
+    painImmune: true
+    fearImmune: true
+    drawingRoutine: 19
+    movementType: 1
+    moveCost: *FlyingAndClimbing
+    heatVision: 50
+    frontArmor: 15
+    sideArmor: 15
+    rearArmor: 15
+    underArmor: 12
+    damageModifier: *MechanicalUnarmoredResists
+    meleeDodge: *MeleeDodgePoor
+    psiDefence: *PsiDefenseTypical
+    recovery:
+      energy: *EnergyRecoveryGood
+    overKill: 1.5
+    loftempsSet: [ 2 ]
+
+  - type: STR_PET_ROBOTREAD_ARMOR
+    ufopediaType: STR_PET_ROBOTREAD
+    spriteInv: ROBOTREAD.SPK
+    spriteSheet: ROBOTREAD.PCK
+    corpseBattle:
+      - STR_PET_ROBOTREAD_CORPSE
+    builtInWeapons:
+      - STR_NULL_LEFT_LEG
+      - STR_NULL_RIGHT_LEG
+      - STR_NULL_LEFT_SHOULDER
+      - STR_NULL_RIGHT_SHOULDER
+      - STR_NULL_BELT
+      - STR_NULL_QD_SLOT
+      - STR_NULL_LHAND
+    createsMeleeThreat: false
+    allowsKneeling: false
+    bleedImmune: true
+    zombiImmune: true
+    painImmune: true
+    fearImmune: true
+    allowsStrafing: false
+    drawingRoutine: 19
+    heatVision: 50
+    frontArmor: 20
+    sideArmor: 20
+    rearArmor: 20
+    underArmor: 15
+    damageModifier: *MechanicalUnarmoredResists
+    meleeDodge: *MeleeDodgePoor
+    psiDefence: *PsiDefenseTypical
+    recovery:
+      energy: *EnergyRecoveryGood
+    overKill: 1.5
+    loftempsSet: [ 4 ]
 #enemies
 # ironeyes
   - type: STR_BOOSTER_ARMOR
@@ -1700,12 +1731,7 @@ armors:
       - STR_HITTER_CORPSE
     allowsKneeling: true
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     moveSound: 15
     personalLight: 10
     heatVision: 20
@@ -1794,12 +1820,7 @@ armors:
       - STR_WIRETAPPER_CORPSE
     allowsKneeling: true
     movementType: 1
-    moveCost:
-      runPercent: [75, 100]
-      flyRunPercent: [75, 100]
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
-      climbDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbingFloater
     moveSound: 15
     personalLight: 10
     heatVision: 20
@@ -2094,9 +2115,7 @@ armors:
     constantAnimation: true
     drawingRoutine: 16
     movementType: 1
-    moveCost:
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbing
     personalLight: 10
     heatVision: 40
     frontArmor: 4
@@ -2140,9 +2159,7 @@ armors:
     constantAnimation: true
     drawingRoutine: 9
     movementType: 1
-    moveCost:
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbing
     personalLight: 10
     heatVision: 40
     frontArmor: 4
@@ -2187,20 +2204,17 @@ armors:
     fearImmune: true
     drawingRoutine: 19
     movementType: 1
-    moveCost:
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbing
     personalLight: 10
     heatVision: 50
     frontArmor: 15
     sideArmor: 15
     rearArmor: 15
-    underArmor: 8
+    underArmor: 12
     damageModifier: *MechanicalUnarmoredResists
     meleeDodge: *MeleeDodgePoor
     psiDefence: *PsiDefenseTypical
     recovery:
-      stun: *StunRecoveryEnemy
       energy: *EnergyRecoveryGood
     overKill: 1.5
     loftempsSet: [ 2 ]
@@ -2219,15 +2233,14 @@ armors:
     drawingRoutine: 19
     personalLight: 10
     heatVision: 50
-    frontArmor: 15
-    sideArmor: 15
-    rearArmor: 15
-    underArmor: 8
+    frontArmor: 20
+    sideArmor: 20
+    rearArmor: 20
+    underArmor: 15
     damageModifier: *MechanicalUnarmoredResists
     meleeDodge: *MeleeDodgePoor
     psiDefence: *PsiDefenseTypical
     recovery:
-      stun: *StunRecoveryEnemy
       energy: *EnergyRecoveryGood
     overKill: 1.5
     loftempsSet: [ 4 ]
@@ -2245,10 +2258,10 @@ armors:
     drawingRoutine: 19
     personalLight: 10
     heatVision: 50
-    frontArmor: 25
-    sideArmor: 25
-    rearArmor: 25
-    underArmor: 18
+    frontArmor: 30
+    sideArmor: 30
+    rearArmor: 30
+    underArmor: 23
     damageModifier:
       - 1.0 #0 none
       - 0.6 #1 kinetic
@@ -2269,7 +2282,6 @@ armors:
     meleeDodge: *MeleeDodgePoor
     psiDefence: *PsiDefenseTypical
     recovery:
-      stun: *StunRecoveryEnemy
       energy: *EnergyRecoveryGood
     overKill: 1.5
     loftempsSet: [ 4 ]
@@ -2292,9 +2304,7 @@ armors:
     drawingRoutine: 3
     size: 2
     movementType: 1
-    moveCost:
-      flyUpPercent: [100, 50]
-      flyDownPercent: [50, 0]
+    moveCost: *FlyingAndClimbing
     personalLight: 10
     heatVision: 50
     frontArmor: 2
@@ -2364,7 +2374,6 @@ armors:
     meleeDodge: *MeleeDodgePoor
     psiDefence: *PsiDefenseTypical
     recovery:
-      stun: *StunRecoveryEnemy
       energy: *EnergyRecoveryGood
     overKill: 1.5
     loftempsSet: [ 5 ]
@@ -2389,7 +2398,6 @@ armors:
     psiDefence: *PsiDefenseTypical
     recovery:
       health: *HealthRecoveryTypical
-      stun: *StunRecoveryEnemy
       energy: *EnergyRecoveryTypical
     overKill: 1.5
     loftempsSet: [ 4 ]
@@ -2414,7 +2422,6 @@ armors:
     psiDefence: *PsiDefenseTypical
     recovery:
       health: *HealthRecoveryTypical
-      stun: *StunRecoveryEnemy
       energy: *EnergyRecoveryTypical
     overKill: 1.5
     loftempsSet: [ 2 ]
@@ -2441,7 +2448,6 @@ armors:
     psiDefence: *PsiDefenseTypical
     recovery:
       health: *HealthRecoveryTypical
-      stun: *StunRecoveryEnemy
       energy: *EnergyRecoveryTypical
     overKill: 1.5
     loftempsSet: [ 3 ]
@@ -2519,6 +2525,7 @@ armors:
     spriteFaceGroup: 11
     spriteFaceColor: *SpriteFaceColorFloater
     moveSound: 15
+    moveCost: *FlyingAndClimbingFloater
     corpseBattle:
       - STR_PLEX_DRONE_FLOATER_CORPSE
     visibilityAtDark: 8
@@ -2579,6 +2586,7 @@ armors:
     spriteFaceGroup: 11
     spriteFaceColor: *SpriteFaceColorFloater
     moveSound: 15
+    moveCost: *FlyingAndClimbingFloater
     corpseBattle:
       - STR_GCIC_DRONE_FLOATER_CORPSE_NORECOVER
     visibilityAtDark: 8

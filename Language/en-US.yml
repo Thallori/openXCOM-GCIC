@@ -64,7 +64,8 @@ en-US:
   STR_WEAPON_PODS: "MOD SLOTS>{ALT}{0}{ALT}"
   STR_DAMAGE_CAPACITY_UC: "HULL RATING>{ALT}{0}{ALT}"
   STR_CARGO_SPACE: "PASSENGERS>{ALT}{0}{ALT}"
-  STR_HWP_CAPACITY: "BULK CARGO>{ALT}{0}{ALT}"
+  #STR_HWP_CAPACITY: "BULK CARGO>{ALT}{0}{ALT}"
+  STR_HWP_CAPACITY: " "
 
   STR_CANNOT_DISMANTLE_FACILITY: "CANNOT DISMANTLE FACILITY!{SMALLLINE}All facilities must be linked to an access point."
   STR_SELECT_DESTINATION_BASE: "Select Destination"
@@ -297,8 +298,9 @@ en-US:
   STR_VIPS_LOST: "CLIENTS LOST vip blep"
   STR_XCOM_OPERATIVES_KILLED: "DRONES DISPLACED"
   STR_XCOM_OPERATIVES_MISSING_IN_ACTION: "DRONES ABANDONDED"
-  STR_TANKS_DESTROYED: "PETS LOST"
+  STR_TANKS_DESTROYED: "PETS DISPLACED"
   STR_XCOM_CRAFT_LOST: "APS CRAFT LOST"
+  STR_MISSION_ABORTED: "ABORT"
   STR_BOUNTY: "ACQUISITIONS"
 
   STR_UFO_ACTIVITY_IN_AREAS: "REGIONAL COMPETITION"
@@ -431,6 +433,7 @@ en-US:
   STR_CRAFT_BATTERY_PACK_UC_TOOLTIP: "CRG> {ALT}+{2} kWH{ALT}{NEWLINE}SPD> {ALT}{3} Kn{ALT}"
   STR_CRAFT_BATTERY_PACK_UC_TOOLTIP2: "CRG> {ALT}+{2} kWH{ALT}{NEWLINE}SPD> {ALT}+{3} Kn{ALT}"
 #actions
+  STR_LAUNCH_MISSILE: "Launch"
   STR_SNAP_MULTIPLE_SHORT: "Snap (x{0})"
   STR_AIMED_MULTIPLE_SHORT: "Aimed (x{0})"
   STR_LINKED_SHOT_NAME: "Linked"
@@ -457,6 +460,7 @@ en-US:
   STR_UNPRIME_ACIDFLASK: "Stopper"
   STR_UNPRIME_ACIDFLASK_MESS: "Flask Closed"
   STR_ACIDFLASK_ATTACK: "Open & Throw!"
+  STR_EMPBOMB_ATTACK: "Charge & Throw!"
 
   STR_USE_SPRAY: "Spray"
   STR_USE_INHALER: "Inhale"
@@ -972,6 +976,8 @@ en-US:
   STR_EVENT_PROJECT_MEDI_MISSIONS_DESCRIPTION: "New assignments will begin processing at the start of next month."
   STR_EVENT_PROJECT_GR_MISSIONS: "Project Complete"
   STR_EVENT_PROJECT_GR_MISSIONS_DESCRIPTION: "New assignments will begin processing at the start of next month."
+  STR_EVENT_PROJECT_GR_MISSIONS2: "Project Complete"
+  STR_EVENT_PROJECT_GR_MISSIONS2_DESCRIPTION: "New assignments will begin processing at the start of next month."
   STR_EVENT_PROJECT_SSP_MISSIONS: "Project Complete"
   STR_EVENT_PROJECT_SSP_MISSIONS_DESCRIPTION: "New assignments will begin processing at the start of next month.{NEWLINE}{NEWLINE}[THREAD UNIFORM acquired]"
 
@@ -1129,10 +1135,10 @@ en-US:
   STR_GR_INDUSTRIAL_1_: "GR: Industrial Discrepancy"
   STR_GR_INDUSTRIAL_1_ALERT_DESCRIPTION: "General Robots has sent us the location of a signal loss event. Our contract stipulates a clandestine approach before securing the site and recovering the machines.{NEWLINE}{NEWLINE}Minimum Site Duration: 48 Hours{NEWLINE}Gear Restriction: Tools (Inconspicuous Craft)"
   STR_GR_INDUSTRIAL_1_BRIEFING: "General Robots has sent us the location of a signal loss event. Our contract stipulates a clandestine approach before securing the site and recovering the machines.{NEWLINE}{NEWLINE}Local drones have been pre-purchased by GR and will be available upon touchdown.{NEWLINE}{NEWLINE}We may abort this operation."
-  STR_GR_INDUSTRIAL_2: "GR: Rogue Construction"
-  STR_GR_INDUSTRIAL_2_: "GR: Rogue Construction"
-  STR_GR_INDUSTRIAL_2_ALERT_DESCRIPTION: "General Robots has sent us the location of a signal loss event. Our contract stipulates a clandestine approach before securing the site and recovering the machines.{NEWLINE}{NEWLINE}Minimum Site Duration: 48 Hours{NEWLINE}Gear Restriction: Tools (Inconspicuous Craft)"
-  STR_GR_INDUSTRIAL_2_BRIEFING: "General Robots has sent us the location of a signal loss event. Our contract stipulates a clandestine approach before securing the site and recovering the machines.{NEWLINE}{NEWLINE}Local drones have been pre-purchased by GR and will be available upon touchdown.{NEWLINE}{NEWLINE}We may abort this operation."
+  STR_GR_INDUSTRIAL_2: "GR: Superfluous Construction"
+  STR_GR_INDUSTRIAL_2_: "GR: Superfluous Construction"
+  STR_GR_INDUSTRIAL_2_ALERT_DESCRIPTION: "Unauthorized expansion work has begun at a General Robots industrial site. To minimize the chances of wiped drives, we must approach as a plausible work group.{NEWLINE}{NEWLINE}Minimum Site Duration: 48 Hours{NEWLINE}Gear Restriction: Tools (Inconspicuous Craft)"
+  STR_GR_INDUSTRIAL_2_BRIEFING: "Unauthorized expansion work has begun at a General Robots industrial site. To minimize the chances of wiped drives, we must approach as a plausible work group.{NEWLINE}{NEWLINE}Local drones have been pre-purchased by GR and will be available upon touchdown.{NEWLINE}{NEWLINE}We may abort this operation."
 # ssp
   STR_SSP_ALERT: "SSP CONTRACT"
   STR_SSP_UNDERCOVER_1: "SSP: Elyvice Hacienda"
@@ -1307,6 +1313,10 @@ en-US:
   STR_PGM_LOCK: "(gr contracts available)"
   STR_GR_MISSIONS: "PROJECT: GR Contracts"
   STR_GR_MISSIONS_UP: "{NEWLINE}AVG. ASSIGNMENTS: 1.22/MONTH{NEWLINE}HAZARDS: Electrical{NEWLINE}{NEWLINE}Next up we have who? GCIC? Sure. We've been having some problems with our bots. Feeds being cut, hacked software, things going missing. You know 'shrinkage.' Workers have learned to quit instead of checking it out and you're cheaper than SSP so I'll send you some stuff when we see it.{NEWLINE}{NEWLINE}Try {ALT}not to destroy{ALT} the product, okay? Or at least the drives. I need them to test counter-measures."
+  STR_PGM2_ITEM: "PROJECT: GR Collabs"
+  STR_PGM2_LOCK: "(gr collabs available)"
+  STR_GR_MISSIONS2: "PROJECT: GR Collabs"
+  STR_GR_MISSIONS2_UP: "{NEWLINE}AVG. ASSIGNMENTS: 1.62/MONTH{NEWLINE}OBSTRUCTIONS: Fencing{NEWLINE}{NEWLINE}So. There's been a bit of construction going on in some of our factories. Stuff that no one bid on, but they got all the mats anyway. And set it all up without anyone noticing. These blueprints aren't even in our systems. Management thinks we've got patent rights to everything inside. Yeah. We've got our work ahead of us.{NEWLINE}{NEWLINE}Hey. You've been good to me. Landing this contract got me a raise. So just between us, some {ALT}alloys{ALT} got shipped there. Not much. Maybe just enough to {ALT}armor{ALT} a bot or two. But you didn't hear it from me."
   STR_PSM_ITEM: "PROJECT: SSP Contracts"
   STR_PSM_LOCK: "(ssp contracts available)"
   STR_SSP_MISSIONS: "PROJECT: SSP Contracts"
@@ -1592,6 +1602,15 @@ en-US:
 
   STR_PILOT_CORE_ARMOR: "CORE"
   STR_PILOT_CORE_ARMOR_UP: "{NEWLINE}todo{NEWLINE}{NEWLINE}> Armor: 25, 100%{NEWLINE}{NEWLINE}SMOKE/BIOLOGICAL: 0%{NEWLINE}INCENDIARY/BLUNT: 60%{NEWLINE}ELECTRIC: 150%" #todo
+
+  STR_LBOT1_LOCK: "(gr minibots unlicensed)"
+  STR_LBOT1_ITEM: "LICENSE: GR Minibots"
+  STR_PET_ROBOSPHERE: "GR-Sapper"
+  STR_PET_ROBOSPHERE_UP: "{NEWLINE}BASE ARMOR: 100%{NEWLINE}SMOKE/BIOLOGICAL: 0%{NEWLINE}INCENDIARY/BLUNT: 60%{NEWLINE}ELECTRIC: 150%"
+  STR_PET_ROBOSPHERE_ARMOR: "GR-SAPPER"
+  STR_PET_ROBOTREAD: "GR-Caterpillar"
+  STR_PET_ROBOTREAD_UP: "{NEWLINE}BASE ARMOR: 100%{NEWLINE}SMOKE/BIOLOGICAL: 0%{NEWLINE}INCENDIARY/BLUNT: 60%{NEWLINE}ELECTRIC: 150%"
+  STR_PET_ROBOTREAD_ARMOR: "GR-SAPPER"
 # stats
   STR_DRONE_NERDSTATS: "DETAILED STATS"
   STR_DRONE_NERDSTATS_UP: "Drones, outfits, and inante powers which have been previously listed in a minimal and organized format are given direct details in the following section section."
@@ -1793,6 +1812,9 @@ en-US:
   STR_ACIDFLASK_FAKE: "Acid Flask [info]"
   STR_ACIDFLASK: "Acid Flask"
   STR_ACIDFLASK_UP: "{NEWLINE}> Radius: 4m{NEWLINE}> Range: 2m{NEWLINE}{NEWLINE}Universal precursor solvents in an easy to open flask. Once aerosolized, the fluids mix into hot potent acids, rapidly expanding and burning everything in a short radius. Including the user.{NEWLINE}{NEWLINE}PPE recommended."
+  STR_EMPBOMB_FAKE: "Electropinch Pulser [info]"
+  STR_EMPBOMB: "Electropinch Pulser"
+  STR_EMPBOMB_UP: "{NEWLINE}> Waypoints: 4{NEWLINE}> Range: 20m{NEWLINE}{NEWLINE}Unpatented a.grav device, invented by viral code and powered through a psionic loader. Under control of the user's mind, the cube will fly to a target location, discharge, then settle after impact. Indefinitely resuable provided the device is retrieved.{NEWLINE}{NEWLINE}Drains: 5 Resiliance{NEWLINE}Stun: +75%; Lethal: -65%{NEWLINE}Penetration: +15%"
   STR_PIPEBOMB: "Pipe Bomb"
   STR_PIPEBOMB_UP: "{NEWLINE}Compowder packed in a scrap metal pipe. As simple to operate as it is to make, this type of IED is older than the space-age. Remains popular among hobbyists and firebrands despite reliability issues."
   STR_PHXNECKLACE: "PHX Jewelry"
@@ -1827,6 +1849,8 @@ en-US:
   STR_DARTROPE: "HRA Ropedart"
   STR_DARTROPE_UP: "Standing on the shoulders of the historic meteor hammer, the dart variant was conceived in elegance by an innovator sadly lost to time. As a weapon, it tangled in naval boarding attacks. As an art, it has struck steadfast into the hearts of connoisseurs since 1829.{NEWLINE}{NEWLINE}Range: 5m; Penetration: +10%"
 # melee
+  STR_KNUCKLEDUSTER: "Knuckleduster"
+  STR_KNUCKLEDUSTER_UP: "Pocket sized punch enhancer, helpfully distrupting tissues and fracturing the skulls of those who stand against organized crime since crime has been organized. Cannot be directly printed, but molds are unlicensed and scrap metal is almost free.{NEWLINE}{NEWLINE}Stun: +75%"
   STR_STL_KNIFE: "STL Knife"
   STR_STL_KNIFE_UP: "A last second addition to the standard tesselation package for all printers sold since 2419. This simple blade has proven its worth time again in the fields of cooking, crafting, and combat."
 # tools
@@ -1837,7 +1861,7 @@ en-US:
   STR_MULTITOOL: "GR MultiMaster"
   STR_MULTITOOL_UP: "The classic MultiPurpose MultiPronged MultiTool. For measuring and recalibrating sensitive optronic devices and power substations alike. Keep prongs away from wet sufaces and always wear appropriate PPE during operation.{NEWLINE}{NEWLINE}Stun: +75%; Lethal: -65%{NEWLINE}Terrain: +100%"
   STR_SONIC_PROBE: "GR Sonic Probe"
-  STR_SONIC_PROBE_UP: "New and improved handheld cutting, lifting, and emulsifying tool. Phased array psi-acoustics deliver up to 7MPa of force with point-like precision. Not biosafe, do not point at organics.{NEWLINE}{NEWLINE}Drains: 15 Energy, 2 Resiliance{NEWLINE}Range: 5m; Damage Dropoff: 5/Tile{NEWLINE}Penetration: +25%; Stun: +25%"
+  STR_SONIC_PROBE_UP: "New and improved handheld cutting, lifting, and emulsifying tool. Phased array psi-acoustics deliver up to 7MPa of force with point-like precision. Not biosafe, do not point at organics.{NEWLINE}{NEWLINE}Drains: 2 Resiliance{NEWLINE}Range: 5m; Damage Dropoff: 5/Tile{NEWLINE}Penetration: +25%; Stun: +25%"
   STR_ELECTRIC_NAILER: "GR E-Nailer"
   STR_ELECTRIC_NAILER_UP: "Electrically drives nails into soft materials. Ideal for fastening gel, piecrete, and wood-based substrates. Features a safety break to ensure full contact with surfaces before release. General Robotics is not liable for injuries resulting from bypassed safety breaks.{NEWLINE}{NEWLINE}Range: 3m; Damage Dropoff: 25/Tile{NEWLINE}TU Damage: +50%"
   STR_ELECTRIC_NAILER_AMMO: "E-Nailer Clip"
@@ -2045,6 +2069,7 @@ en-US:
   STR_FREELANCER_INTERVIEW: "INTERVIEW: Netrunner Freelancer"
   STR_FREELANCER_INTERVIEW_T: "I/Freelancer"
   STR_FREELANCER_INTERVIEW_UP: "INTERVIEW EXERPT{NEWLINE}{NEWLINE}[...]{NEWLINE}'Big on privacy? I get that. Maybe I can even help with that.'{NEWLINE}{NEWLINE}[...]{NEWLINE}'Oh all sorts of things! Trading, smuggling, piracy, DMs, HMs, AMs. No job is too small.'{NEWLINE}{NEWLINE}[...]{NEWLINE}'Don't ask small questions, do you? I guess I'd just like to get home safe every night. Hey, you got anyone else out there? I'm tired of talking to drones.'{NEWLINE}{NEWLINE}EXTORSION PENALTY: 20 Liquidity"
+  STR_SKIPTRACER_PUBLIC: "Netrunner Skiptracer"
   STR_SKIPTRACER_PRIVATE: "Netrunner Skiptracer"
   STR_SKIPTRACERS: "Skiptracers"
   STR_SKIPTRACERS_UP: "Provides hide and find services to those who can afford them (or can't afford not to.) Nothing happens without leaving traces of its existance. Creating false trails and picking out the truth requires valuable skills that can be traded like any other.{NEWLINE}{NEWLINE}Although far more dangerous in the digital realm, like all criminals, they aren't helpless in analogue situations.{NEWLINE}{NEWLINE}PROCESSED: Medical Cyberware{NEWLINE}RISK CLASS: Conventional"
@@ -2616,6 +2641,7 @@ en-US:
   STR_HCAF_PREQ: "(hypercomms encountered)"
   STR_BCF_PREQ: "(backchannels encountered)"
   STR_RD_PREQ: "(pyrox encountered)"
+  STR_EMP_PREQ: "(electropinch encountered)"
   STR_LC_PREQ: "(XN laser researched)"
   STR_PLACONV_PREQ: "(plasma encountered)"
 

@@ -474,9 +474,9 @@ units:
       health: 55
       bravery: 90
       reactions: 50
-      firing: 65
-      throwing: 65
-      melee: 65
+      firing: 75
+      throwing: 75
+      melee: 75
       strength: 50
       psiStrength: 30
       psiSkill: 20
@@ -968,8 +968,8 @@ units:
       health: 95
       bravery: 100
       reactions: 70
-      firing: 0
-      throwing: 0
+      firing: 10
+      throwing: 10
       strength: 110
       psiStrength: 20
       psiSkill: 80
@@ -999,8 +999,8 @@ units:
       health: 90
       bravery: 100
       reactions: 65
-      firing: 0
-      throwing: 0
+      firing: 10
+      throwing: 10
       strength: 90
       psiStrength: 20
       psiSkill: 80
@@ -1030,8 +1030,8 @@ units:
       health: 85
       bravery: 100
       reactions: 40
-      firing: 0
-      throwing: 0
+      firing: 10
+      throwing: 10
       strength: 60
       psiStrength: 20
       psiSkill: 5
@@ -1061,7 +1061,7 @@ units:
       bravery: 100
       reactions: 65
       firing: 50
-      throwing: 0
+      throwing: 10
       strength: 10
       psiStrength: 20
       psiSkill: 10
@@ -1092,7 +1092,7 @@ units:
       bravery: 90
       reactions: 40
       firing: 100
-      throwing: 0
+      throwing: 10
       strength: 15
       psiStrength: 20
       psiSkill: 10
@@ -1123,8 +1123,8 @@ units:
       health: 20
       bravery: 100
       reactions: 50
-      firing: 70
-      throwing: 0
+      firing: 30
+      throwing: 10
       strength: 10
       psiStrength: 20
       psiSkill: 5
@@ -1144,6 +1144,29 @@ units:
     livingWeapon: true
     builtInWeaponSets:
       - - STR_ROBOSPHERE_WEAPON
+  - type: STR_PET_ROBOSPHERE
+    stats:
+      tu: 70
+      stamina: 90
+      health: 20
+      bravery: 100
+      reactions: 50
+      firing: 30
+      throwing: 10
+      strength: 10
+      psiStrength: 20
+      psiSkill: 10
+      melee: 40
+      mana: 80
+    armor: STR_PET_ROBOSPHERE_ARMOR
+    standHeight: 10
+    kneelHeight: 10
+    floatHeight: 10
+    value: 10
+    deathSound: 23
+    moveSound: 15
+    moraleLossWhenKilled: 75
+
   - type: STR_ROBOTREAD
     race: STR_ROBOTS
     rank: STR_RANK_ROBOT
@@ -1155,18 +1178,17 @@ units:
       health: 40
       bravery: 100
       reactions: 50
-      firing: 70
-      throwing: 0
+      firing: 50
+      throwing: 10
       strength: 20
       psiStrength: 20
       psiSkill: 5
       melee: 30
       mana: 80
     armor: STR_ROBOTREAD_ARMOR
-    standHeight: 10
-    kneelHeight: 10
-    floatHeight: 10
-    value: 6
+    standHeight: 14
+    kneelHeight: 14
+    value: 8
     deathSound: 23
     moveSound: 14
     intelligence: 3
@@ -1176,6 +1198,28 @@ units:
     livingWeapon: true
     builtInWeaponSets:
       - - STR_ROBOTREAD_WEAPON
+  - type: STR_PET_ROBOTREAD
+    stats:
+      tu: 40
+      stamina: 60
+      health: 40
+      bravery: 100
+      reactions: 50
+      firing: 60
+      throwing: 10
+      strength: 20
+      psiStrength: 20
+      psiSkill: 10
+      melee: 30
+      mana: 80
+    armor: STR_PET_ROBOTREAD_ARMOR
+    standHeight: 14
+    kneelHeight: 14
+    value: 10
+    deathSound: 23
+    moveSound: 14
+    moraleLossWhenKilled: 75
+
   - type: STR_ROBOTREAD2
     race: STR_ROBOTS
     rank: STR_RANK_ROBOT
@@ -1184,20 +1228,19 @@ units:
     stats:
       tu: 45
       stamina: 65
-      health: 45
+      health: 55
       bravery: 100
       reactions: 70
-      firing: 70
-      throwing: 0
+      firing: 60
+      throwing: 10
       strength: 25
       psiStrength: 20
       psiSkill: 10
-      melee: 35
+      melee: 60
       mana: 80
     armor: STR_ROBOTREAD2_ARMOR
-    standHeight: 10
-    kneelHeight: 10
-    floatHeight: 10
+    standHeight: 14
+    kneelHeight: 14
     value: 10
     deathSound: 23
     moveSound: 14
@@ -1220,7 +1263,7 @@ units:
       bravery: 100
       reactions: 65
       firing: 60
-      throwing: 0
+      throwing: 10
       strength: 60
       psiStrength: 20
       psiSkill: 90
@@ -1255,7 +1298,7 @@ units:
       bravery: 100
       reactions: 25
       firing: 50
-      throwing: 0
+      throwing: 10
       strength: 10
       psiStrength: 20
       psiSkill: 20

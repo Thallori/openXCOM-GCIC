@@ -124,7 +124,7 @@ From the Apocalypse			[mod]
   Medical Facility			[touchup+recolour]	(original)
   Robosphere				[touchup]		(original)
   Roboturret				[touchup]		(original)
-  Obs					[none+touchup+recolour] (original)
+  Obs					[none+touchup+recolour] (original+apoc)
    Medikit, Motion Sensor, Bite, Zapper, Laser, Flamer
   Map Sprites				[recolour+remix]	(original+ufo+apoc)
    Tech, Bathroom, Walls, Floors, Furniture, Holograms, Aircars, Signs
@@ -159,7 +159,7 @@ TFTD: Vanilla Plus			[mod]
   Starry Background			[none]
 
 The World of Terrifying Silence		[mod]
- Nord					[author
+ Nord					[author]
   Turbo Hit Animation			[none]
 
 The World of Terrifying Silence		[mod]
@@ -178,7 +178,7 @@ Hardmode Expansion			[mod]
 
 Noyemi K's UI Replacers			[mod]
  Noyemi K				[author]
-  Battlescape Icons			[redraw]
+  Battlescape Icons			[redraw]		(ufo)
 
 Kenny.nl				[site]
  SFX Set				[pack]
@@ -272,6 +272,7 @@ the author
   bomb bullet
   ball bullet
   yellow slash
+  green slash
 
  facilities
   datacenter
@@ -291,11 +292,11 @@ the author
   molotov
   busbox pistol
   9mm guns
-  disposable smg
+  disposable smg+lazcannon
   ssp/12mm guns
   xn weapons
   biomass
-  grav
+  a.grav unit
   interlace
   medical cyberware
   aquaplastic
@@ -318,11 +319,18 @@ the author
   voltknocker
   skulljack
   coilsniper
-  phx bomb+demo+material
+  psi dazzler
+  sports+autobow
+  airsoft pistol+rifle
+  golfwedge+driver
+
+ armour
+  l-jack
 
  sounds
   gauss reload
   coilsniper fire
+  waypoints tech
 
  pedia
   data1+2+3
@@ -343,14 +351,11 @@ the author
   vault ramp into raised block with glowing lines
 
 Esven
- exoskeleton				[redraw]
- xn cannon				[touchup]
- xn volley				[touchup]
+ exoskeleton				[none]
  dart rope				[none]
- phx					[none]
- phx bomb				[none]
- phx necklace				[touchup]
- map tiles
+ phx+bomb+necklace			[none]
+ knuckleduster				[none]
+ map tiles				[none]
   flora forest small spikey fern
 
 Irávīyà zha-Éthă Mārat-Tiāmti

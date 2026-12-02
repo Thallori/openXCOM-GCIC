@@ -177,6 +177,18 @@ manufacture:
     producedItems: {}
     events:
       STR_EVENT_PROJECT_GR_MISSIONS: 100
+  - name: STR_PGM2_ITEM
+    category: STR_PROJECTS_MANUCAT
+    requires:
+      - STR_PGM2_LOCK
+    time: 240
+    refund: true
+    requiredItems:
+      STR_BOUNTY_1: 30
+      STR_SHARES_GR: 2
+    producedItems: {}
+    events:
+      STR_EVENT_PROJECT_GR_MISSIONS2: 100
   - name: STR_PSM_ITEM
     category: STR_PROJECTS_MANUCAT
     requires:
@@ -184,7 +196,7 @@ manufacture:
     time: 120
     refund: true
     requiredItems:
-      STR_BOUNTY_1: 50
+      STR_BOUNTY_1: 40
     producedItems:
       STR_BELLHOP_DRONE_ARMOR: 1
     events:
@@ -263,6 +275,17 @@ manufacture:
       STR_DURATHREAD: 1
     events:
       STR_EVENT_LICENSE_LDT_ITEM: 100
+  - name: STR_LBOT1_ITEM
+    category: STR_PROJECTS_MANUCAT
+    requires:
+      - STR_LBOT1_LOCK
+    time: 12
+    refund: true
+    requiredItems:
+      STR_SHARES_GR: 2
+    producedItems: {}
+    events:
+      STR_EVENT_LICENSE_LBOT1_ITEM: 100
 
   - name: STR_LSB_ITEM
     category: STR_PROJECTS_MANUCAT
