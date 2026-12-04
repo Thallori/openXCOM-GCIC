@@ -11,6 +11,7 @@
       STR_RIGHT_HAND: 8
       STR_RIGHT_LEG: 16
       STR_RIGHT_SHOULDER: 16
+      STR_CYBER_DECK: 24
   - id: STR_RIGHT_HAND
     listOrder: 70
     costs:
@@ -23,6 +24,7 @@
       STR_LEFT_SHOULDER: 8
       STR_RIGHT_LEG: 8
       STR_RIGHT_SHOULDER: 10
+      STR_CYBER_DECK: 16
   - id: STR_LEFT_HAND
     listOrder: 80
     costs:
@@ -35,6 +37,7 @@
       STR_RIGHT_HAND: 2
       STR_RIGHT_LEG: 10
       STR_RIGHT_SHOULDER: 8
+      STR_CYBER_DECK: 16
   - id: STR_BELT
     listOrder: 10
     slots:
@@ -54,6 +57,7 @@
       STR_RIGHT_HAND: 4
       STR_RIGHT_LEG: 10
       STR_RIGHT_SHOULDER: 12
+      STR_CYBER_DECK: 20
   - id: STR_RIGHT_LEG
     listOrder: 30
     costs:
@@ -66,6 +70,7 @@
       STR_LEFT_SHOULDER: 10
       STR_RIGHT_HAND: 4
       STR_RIGHT_SHOULDER: 12
+      STR_CYBER_DECK: 20
   - id: STR_LEFT_LEG
     listOrder: 20
     costs:
@@ -78,6 +83,7 @@
       STR_RIGHT_HAND: 6
       STR_RIGHT_LEG: 10
       STR_RIGHT_SHOULDER: 10
+      STR_CYBER_DECK: 20
   - id: STR_RIGHT_SHOULDER
     listOrder: 40
     costs:
@@ -90,6 +96,7 @@
       STR_LEFT_SHOULDER: 10
       STR_RIGHT_HAND: 6
       STR_RIGHT_LEG: 12
+      STR_CYBER_DECK: 20
   - id: STR_LEFT_SHOULDER
     listOrder: 50
     costs:
@@ -102,6 +109,7 @@
       STR_RIGHT_HAND: 4
       STR_RIGHT_LEG: 14
       STR_RIGHT_SHOULDER: 10
+      STR_CYBER_DECK: 20
   - id: STR_BACK_PACK
     listOrder: 60
     costs:
@@ -114,6 +122,7 @@
       STR_RIGHT_HAND: 22
       STR_RIGHT_LEG: 26
       STR_RIGHT_SHOULDER: 26
+      STR_CYBER_DECK: 30
   - id: STR_QD_SLOT
     listOrder: 5
     x: 168
@@ -131,3 +140,23 @@
       STR_RIGHT_HAND: 3
       STR_RIGHT_LEG: 10
       STR_RIGHT_SHOULDER: 10
+      STR_CYBER_DECK: 20
+  - id: STR_CYBER_DECK
+    listOrder: 4
+    x: 168
+    y: 37
+    slots:
+      - [0, 0]
+      - [0, 1]
+      - [0, 2]
+    costs:
+      STR_GROUND: 12
+      STR_QD_SLOT: 25
+      STR_BACK_PACK: 30
+      STR_BELT: 26
+      STR_LEFT_HAND: 20
+      STR_LEFT_LEG: 28
+      STR_LEFT_SHOULDER: 28
+      STR_RIGHT_HAND: 20
+      STR_RIGHT_LEG: 28
+      STR_RIGHT_SHOULDER: 28

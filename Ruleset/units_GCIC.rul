@@ -1134,7 +1134,7 @@ units:
     standHeight: 10
     kneelHeight: 10
     floatHeight: 10
-    value: 5
+    value: 4
     deathSound: 23
     moveSound: 15
     intelligence: 3
@@ -1188,7 +1188,7 @@ units:
     armor: STR_ROBOTREAD_ARMOR
     standHeight: 14
     kneelHeight: 14
-    value: 8
+    value: 6
     deathSound: 23
     moveSound: 14
     intelligence: 3

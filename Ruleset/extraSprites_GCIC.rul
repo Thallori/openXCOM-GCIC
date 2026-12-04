@@ -277,6 +277,10 @@ extraSprites:
       332: Resources/Items/Martial/knuckleduster_bigob.png
       333: Resources/Items/Electric/empbomb_bigob.png
       334: Resources/UI/Voids/null_hand.png
+      335: Resources/UI/Voids/null_1x3.png
+      336: Resources/UI/Voids/null_small_cyber.png
+      337: Resources/Armors/Pets/pet_robosphere_bigob.png
+      338: Resources/Armors/Pets/pet_robotread_bigob.png
       900: Resources/temp_bigob.png
 
   - type: FLOOROB.PCK
@@ -487,6 +491,8 @@ extraSprites:
       304: Resources/Factions/Robots/robotread_floorob_alloy.png
       305: Resources/Items/Martial/knuckleduster_floorob.png
       306: Resources/Items/Electric/empbomb_floorob.png
+      307: Resources/Armors/Pets/pet_robosphere_floorob.png
+      308: Resources/Armors/Pets/pet_robotread_floorob.png
       900: Resources/temp_floorob.png
 
   - type: HANDOB.PCK
@@ -1192,6 +1198,25 @@ extraSprites:
     height: 200
     files:
       0: Resources/Armors/Pilots/FlyingCore/pilot_core_sprite.png
+# pets
+  - typeSingle: PET_ROBOSPHERE.SPK
+    fileSingle: Resources/Armors/Pets/pet_robosphere_inventory.png
+  - type: PET_ROBOSPHERE.PCK
+    subX: 32
+    subY: 40
+    width: 512
+    height: 80
+    files:
+      0: Resources/Armors/Pets/pet_robosphere_sprite.png
+  - typeSingle: PET_ROBOTREAD.SPK
+    fileSingle: Resources/Armors/Pets/pet_robotread_inventory.png
+  - type: PET_ROBOTREAD.PCK
+    subX: 32
+    subY: 40
+    width: 512
+    height: 80
+    files:
+      0: Resources/Armors/Pets/pet_robotread_sprite.png
 # ironeyes
   - typeSingle: BOOSTER_CPAL
     fileSingle: Resources/Factions/Ironeyes/booster_CPAL.png

@@ -1,24 +1,325 @@
 extended:
   tags:
+    BattleUnit:
+      ORIGINAL_MAX_HEALTH: int
+      ORIGINAL_MAX_TU: int
+      ORIGINAL_MAX_ENERGY: int
+      ORIGINAL_MAX_AIM: int
+      ORIGINAL_MAX_MELEE: int
+      ORIGINAL_MAX_THROWING: int
+      ORIGINAL_MAX_REACTIONS: int
+      ORIGINAL_MAX_STRENGTH: int
+      ORIGINAL_MAX_PSISTRENGTH: int
+
+      ORIGINAL_MAX_ARMOR_FRONT: int
+      ORIGINAL_MAX_ARMOR_LEFT: int
+      ORIGINAL_MAX_ARMOR_RIGHT: int
+      ORIGINAL_MAX_ARMOR_REAR: int
+      ORIGINAL_MAX_ARMOR_UNDER: int
+    RuleItem:
+      ITEM_IS_A_VOID: int
+
+      ITEM_MAX_HEALTH_CHANGE: int
+      ITEM_MAX_TU_CHANGE: int
+      ITEM_MAX_ENERGY_CHANGE: int
+      ITEM_MAX_AIM_CHANGE: int
+      ITEM_MAX_MELEE_CHANGE: int
+      ITEM_MAX_THROWING_CHANGE: int
+      ITEM_MAX_REACTIONS_CHANGE: int
+      ITEM_MAX_STRENGTH_CHANGE: int
+      ITEM_MAX_PSISTRENGTH_CHANGE: int
+      ITEM_MAX_ARMOR_CHANGE: int
+
+      ITEM_ENERGY_PER_TURN: int
+      ITEM_MORALE_PER_TURN: int
+      ITEM_MANA_PER_TURN: int
     RuleUfo:
       TAG_PUBLIC_HYPERWAVE_DATA: int
 
   scripts:
     createUnit:
+      - offset: -80 #modified from Kalamona, stores original max stats
+        code: |
+          var int toStore;
+
+          unit.Stats.getHealth toStore;
+          unit.setTag Tag.ORIGINAL_MAX_HEALTH toStore;
+          unit.Stats.getTimeUnits toStore;
+          unit.setTag Tag.ORIGINAL_MAX_TU toStore;
+          unit.Stats.getStamina toStore;
+          unit.setTag Tag.ORIGINAL_MAX_ENERGY toStore;
+
+          unit.Stats.getFiring toStore;
+          unit.setTag Tag.ORIGINAL_MAX_AIM toStore;
+          unit.Stats.getMelee toStore;
+          unit.setTag Tag.ORIGINAL_MAX_MELEE toStore;
+          unit.Stats.getThrowing toStore;
+          unit.setTag Tag.ORIGINAL_MAX_THROWING toStore;
+          unit.Stats.getReactions toStore;
+          unit.setTag Tag.ORIGINAL_MAX_REACTIONS toStore;
+          unit.Stats.getStrength toStore;
+          unit.setTag Tag.ORIGINAL_MAX_STRENGTH toStore;
+          unit.Stats.getPsiStrength toStore;
+          unit.setTag Tag.ORIGINAL_MAX_PSISTRENGTH toStore;
+
+          unit.getArmor toStore 0;
+          unit.setTag Tag.ORIGINAL_MAX_ARMOR_FRONT toStore;
+          unit.getArmor toStore 1;
+          unit.setTag Tag.ORIGINAL_MAX_ARMOR_LEFT toStore;
+          unit.getArmor toStore 2;
+          unit.setTag Tag.ORIGINAL_MAX_ARMOR_RIGHT toStore;
+          unit.getArmor toStore 3;
+          unit.setTag Tag.ORIGINAL_MAX_ARMOR_REAR toStore;
+          unit.getArmor toStore 4;
+          unit.setTag Tag.ORIGINAL_MAX_ARMOR_UNDER toStore;
+          return;
       - offset: 41 #from kzer-za, randomized tus on first turn
         code: |
           var int unitTUs;
           var int partTU;
           var int turnNum;
+          var int faction;
 
           battle_game.getTurn turnNum;
-          if eq turnNum 0;
-            battle_game.randomRange partTU 30 60; #between 30 and 60% max tus
-            unit.getTimeUnitsMax unitTUs;
-            muldiv unitTUs partTU 100;
-            unit.setTimeUnits unitTUs;
-          else;
-            unit.setTimeUnits 0; #for units spawned after turn one
+          if eq turnNum 0; #only on the first turn
+            unit.getFaction faction;
+            if neq faction 0; #if not player faction
+              battle_game.randomRange partTU 30 60; #between 30 and 60% max tus
+              unit.getTimeUnitsMax unitTUs;
+              muldiv unitTUs partTU 100;
+              unit.setTimeUnits unitTUs;
+            else; #if player faction
+              unit.setTimeUnits 999;
+            end;
+          end;
+          return;
+    newTurnItem:
+      - offset: -1
+        code: | #modified from Kalamona, gives cyberdeck unit effects
+          var text slotId;
+          var ptre BattleUnit unit;
+          var ptr RuleItem itemRuleset;
+          var ptr RuleInventory itemSlot;
+          var int factorChangeAmount;
+          var int changeAmount;
+          var int baseAmount;
+          var int statFactor;
+          var int isAVoid;
+          var int turnNum;
+
+          #morale effects need to be handled differently since panic is decided before scripting effects. this is all just a copypaste of checks that happen in the next codeblock.
+          battle_game.getTurn turnNum;
+          if eq turnNum 1; #first turn, so you can start with less morale
+            item.getOwner unit;
+            if eq unit null;
+              return;
+            end;
+            item.getRuleItem itemRuleset;
+            item.getSlot itemSlot;
+            itemSlot.getId slotId;
+            if neq slotId "STR_CYBER_DECK";
+              return;
+            end;
+            #morale per turn
+            itemRuleset.getTag changeAmount Tag.ITEM_MORALE_PER_TURN;
+            if neq changeAmount 0;
+              unit.getMorale baseAmount;
+              add baseAmount changeAmount;
+              unit.setMorale baseAmount;
+            end;
+          end;
+          if eq side 1; #alien's turn, so that way you can install mods midmission
+            item.getOwner unit;
+            if eq unit null;
+              return;
+            end;
+            item.getRuleItem itemRuleset;
+            item.getSlot itemSlot;
+            itemSlot.getId slotId;
+            if neq slotId "STR_CYBER_DECK";
+              return;
+            end;
+            #morale per turn
+            itemRuleset.getTag changeAmount Tag.ITEM_MORALE_PER_TURN;
+            if neq changeAmount 0;
+              unit.getMorale baseAmount;
+              add baseAmount changeAmount;
+              unit.setMorale baseAmount;
+            end;
+          end;
+
+          if neq side 0; #only at the start of player's turn
+            return;
+          end;
+
+          item.getOwner unit;
+          if eq unit null; #items on the floor have no effects
+            return;
+          end;
+
+          item.getRuleItem itemRuleset;
+          item.getSlot itemSlot;
+          itemSlot.getId slotId;
+          if neq slotId "STR_CYBER_DECK"; #items not in a cyberdeck do nothing
+            return;
+          end;
+
+          itemRuleset.getTag isAVoid Tag.ITEM_IS_A_VOID;
+          if eq isAVoid 1; #don't bother the cpu
+            return;
+          end;
+
+          #debug_log "Processing installed newTurnItem effects.";
+          #first effects are performed as a percentage of current, since the bars are expected to fluctuate a lot throughout a mission
+          #max health
+          itemRuleset.getTag factorChangeAmount Tag.ITEM_MAX_HEALTH_CHANGE;
+          if neq factorChangeAmount 0;
+            unit.getHealth statFactor;
+            unit.getHealthMax baseAmount;
+            muldiv statFactor 100 baseAmount;
+            unit.Stats.getHealth baseAmount;
+            add baseAmount factorChangeAmount;
+            unit.Stats.setHealth baseAmount;
+            muldiv baseAmount statFactor 100;
+            unit.setHealth baseAmount;
+          end;
+          #max tu
+          itemRuleset.getTag factorChangeAmount Tag.ITEM_MAX_TU_CHANGE;
+          if neq factorChangeAmount 0;
+            unit.getTimeUnits statFactor;
+            unit.getTimeUnitsMax baseAmount;
+            muldiv statFactor 100 baseAmount;
+            unit.Stats.getTimeUnits baseAmount;
+            add baseAmount factorChangeAmount;
+            unit.Stats.setTimeUnits baseAmount;
+            muldiv baseAmount statFactor 100;
+            unit.setTimeUnits baseAmount;
+          end;
+          #max energy
+          itemRuleset.getTag factorChangeAmount Tag.ITEM_MAX_ENERGY_CHANGE;
+          if neq factorChangeAmount 0;
+            unit.getEnergy statFactor;
+            unit.getEnergyMax baseAmount;
+            muldiv statFactor 100 baseAmount;
+            unit.Stats.getStamina baseAmount;
+            add baseAmount factorChangeAmount;
+            unit.Stats.setStamina baseAmount;
+            muldiv baseAmount statFactor 100;
+            unit.setEnergy baseAmount;
+          end;
+
+          #max armor
+          itemRuleset.getTag factorChangeAmount Tag.ITEM_MAX_ARMOR_CHANGE;
+          if neq factorChangeAmount 0;
+            #side 0, front
+            unit.getArmor statFactor 0;
+            unit.getArmorMax baseAmount 0;
+            muldiv statFactor 100 baseAmount;
+            unit.getArmorMax baseAmount 0;
+            add baseAmount factorChangeAmount;
+            unit.setArmorMax 0 baseAmount;
+            muldiv baseAmount statFactor 100;
+            unit.setArmor 0 baseAmount;
+            #side 1, left
+            unit.getArmor statFactor 1;
+            unit.getArmorMax baseAmount 1;
+            muldiv statFactor 100 baseAmount;
+            unit.getArmorMax baseAmount 1;
+            add baseAmount factorChangeAmount;
+            unit.setArmorMax 1 baseAmount;
+            muldiv baseAmount statFactor 100;
+            unit.setArmor 1 baseAmount;
+            #side 2, right
+            unit.getArmor statFactor 2;
+            unit.getArmorMax baseAmount 2;
+            muldiv statFactor 100 baseAmount;
+            unit.getArmorMax baseAmount 2;
+            add baseAmount factorChangeAmount;
+            unit.setArmorMax 2 baseAmount;
+            muldiv baseAmount statFactor 100;
+            unit.setArmor 2 baseAmount;
+            #side 3, rear
+            unit.getArmor statFactor 3;
+            unit.getArmorMax baseAmount 3;
+            muldiv statFactor 100 baseAmount;
+            unit.getArmorMax baseAmount 3;
+            add baseAmount factorChangeAmount;
+            unit.setArmorMax 3 baseAmount;
+            muldiv baseAmount statFactor 100;
+            unit.setArmor 3 baseAmount;
+            #side 4, under
+            unit.getArmor statFactor 4;
+            unit.getArmorMax baseAmount 4;
+            muldiv statFactor 100 baseAmount;
+            unit.getArmorMax baseAmount 4;
+            add baseAmount factorChangeAmount;
+            unit.setArmorMax 4 baseAmount;
+            muldiv baseAmount statFactor 100;
+            unit.setArmor 4 baseAmount;
+          end;
+
+          #max aiming
+          itemRuleset.getTag changeAmount Tag.ITEM_MAX_AIM_CHANGE;
+          if neq changeAmount 0;
+            unit.Stats.getFiring baseAmount;
+            add baseAmount changeAmount;
+            unit.Stats.setFiring baseAmount;
+          end;
+          #max melee
+          itemRuleset.getTag changeAmount Tag.ITEM_MAX_MELEE_CHANGE;
+          if neq changeAmount 0;
+            unit.Stats.getMelee baseAmount;
+            add baseAmount changeAmount;
+            unit.Stats.setMelee baseAmount;
+          end;
+          #max throwing
+          itemRuleset.getTag changeAmount Tag.ITEM_MAX_THROWING_CHANGE;
+          if neq changeAmount 0;
+            unit.Stats.getThrowing baseAmount;
+            add baseAmount changeAmount;
+            unit.Stats.setThrowing baseAmount;
+          end;
+          #max reactions
+          itemRuleset.getTag changeAmount Tag.ITEM_MAX_REACTIONS_CHANGE;
+          if neq changeAmount 0;
+            unit.Stats.getReactions baseAmount;
+            add baseAmount changeAmount;
+            unit.Stats.setReactions baseAmount;
+          end;
+          #max strength
+          itemRuleset.getTag changeAmount Tag.ITEM_MAX_STRENGTH_CHANGE;
+          if neq changeAmount 0;
+            unit.Stats.getStrength baseAmount;
+            add baseAmount changeAmount;
+            unit.Stats.setStrength baseAmount;
+          end;
+          #max psistrength
+          itemRuleset.getTag changeAmount Tag.ITEM_MAX_PSISTRENGTH_CHANGE;
+          if neq changeAmount 0;
+            unit.Stats.getPsiStrength baseAmount;
+            add baseAmount changeAmount;
+            unit.Stats.setPsiStrength baseAmount;
+          end;
+
+          #energy per turn
+          itemRuleset.getTag changeAmount Tag.ITEM_ENERGY_PER_TURN;
+          if neq changeAmount 0;
+            unit.getEnergy baseAmount;
+            add baseAmount changeAmount;
+            unit.setEnergy baseAmount;
+          end;
+          #mana per turn
+          itemRuleset.getTag changeAmount Tag.ITEM_MANA_PER_TURN;
+          if neq changeAmount 0;
+            unit.getMana baseAmount;
+            add baseAmount changeAmount;
+            unit.setMana baseAmount;
+          end;
+
+          #morale special start turn with zero tu
+          itemRuleset.getTag changeAmount Tag.ITEM_MORALE_PER_TURN;
+          if and eq turnNum 1 le changeAmount -50; #if you could have panicked, pretend you did
+            unit.setTimeUnits 0;
           end;
           return;
     damageUnit:
@@ -114,6 +415,105 @@ extended:
 
           unit.setHealth 0; #if none of the above, die (and transform)
           return;
+    newTurnUnit:
+      - offset: -10 #modified from Kalamona, restore original max stats
+        code: |
+          var int changeAmount;
+          var int statFactor;
+
+          if neq side 0; #only at the start of player's turn
+            return;
+          end;
+
+          #debug_log "RESTORE_ORIGINAL_MAX_VALUES script running!";
+          #health restoration and damage
+          unit.getHealth statFactor;
+          unit.getHealthMax changeAmount;
+          muldiv statFactor 100 changeAmount;
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_HEALTH;
+          unit.Stats.setHealth changeAmount;
+          muldiv changeAmount statFactor 100;
+          unit.setHealth changeAmount;
+
+          #tu restoration and encumbrance
+          unit.getTimeUnits statFactor;
+          unit.getTimeUnitsMax changeAmount;
+          muldiv statFactor 100 changeAmount;
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_TU;
+          unit.Stats.setTimeUnits changeAmount;
+          muldiv changeAmount statFactor 100;
+          unit.setTimeUnits changeAmount;
+
+          #stamina restoration and energy
+          unit.getEnergy statFactor;
+          unit.getEnergyMax changeAmount;
+          muldiv statFactor 100 changeAmount;
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_ENERGY;
+          unit.Stats.setStamina changeAmount;
+          muldiv changeAmount statFactor 100;
+          unit.setEnergy changeAmount;
+
+          #armor restoration and damage
+          #side 0, front
+          unit.getArmor statFactor 0;
+          unit.getArmorMax changeAmount 0;
+          muldiv statFactor 100 changeAmount;
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_ARMOR_FRONT;
+          unit.setArmorMax 0 changeAmount;
+          muldiv changeAmount statFactor 100;
+          unit.setArmor 0 changeAmount;
+          #side 1, left
+          unit.getArmor statFactor 1;
+          unit.getArmorMax changeAmount 1;
+          muldiv statFactor 100 changeAmount;
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_ARMOR_LEFT;
+          unit.setArmorMax 1 changeAmount;
+          muldiv changeAmount statFactor 100;
+          unit.setArmor 1 changeAmount;
+          #side 2, right
+          unit.getArmor statFactor 2;
+          unit.getArmorMax changeAmount 2;
+          muldiv statFactor 100 changeAmount;
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_ARMOR_RIGHT;
+          unit.setArmorMax 2 changeAmount;
+          muldiv changeAmount statFactor 100;
+          unit.setArmor 2 changeAmount;
+          #side 3, rear
+          unit.getArmor statFactor 3;
+          unit.getArmorMax changeAmount 3;
+          muldiv statFactor 100 changeAmount;
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_ARMOR_REAR;
+          unit.setArmorMax 3 changeAmount;
+          muldiv changeAmount statFactor 100;
+          unit.setArmor 3 changeAmount;
+          #side 4, under
+          unit.getArmor statFactor 4;
+          unit.getArmorMax changeAmount 4;
+          muldiv statFactor 100 changeAmount;
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_ARMOR_UNDER;
+          unit.setArmorMax 4 changeAmount;
+          muldiv changeAmount statFactor 100;
+          unit.setArmor 4 changeAmount;
+
+          #aim restoration
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_AIM;
+          unit.Stats.setFiring changeAmount;
+          #melee restoration
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_MELEE;
+          unit.Stats.setMelee changeAmount;
+          #throwing restoration
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_THROWING;
+          unit.Stats.setThrowing changeAmount;
+          #throwing restoration
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_REACTIONS;
+          unit.Stats.setReactions changeAmount;
+          #strength restoration
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_STRENGTH;
+          unit.Stats.setStrength changeAmount;
+          #psistrength restoration
+          unit.getTag changeAmount Tag.ORIGINAL_MAX_PSISTRENGTH;
+          unit.Stats.setPsiStrength changeAmount;
+          return;
     returnFromMissionUnit: #modified from Meridian, adds extra recovery days based on fatal wounds
       - offset: 9
         code: |
@@ -172,3 +572,56 @@ ufos:
   - update: STR_UFO_AIRCAR_IRON2
     tags:
       TAG_PUBLIC_HYPERWAVE_DATA: 1
+
+items:
+  - update: STR_NULL_CYBERDECK
+    tags:
+      ITEM_IS_A_VOID: 1
+  - update: STR_NULL_1CYBERDECK
+    tags:
+      ITEM_IS_A_VOID: 1
+  - update: STR_EMPBOMB
+    tags:
+      ITEM_MAX_TU_CHANGE: 5
+      ITEM_MAX_AIM_CHANGE: 5
+      ITEM_MAX_MELEE_CHANGE: 5
+      ITEM_MAX_THROWING_CHANGE: 5
+      ITEM_MAX_REACTIONS_CHANGE: 5
+      ITEM_MAX_PSISTRENGTH_CHANGE: 5
+      ITEM_MORALE_PER_TURN: -10
+      ITEM_MANA_PER_TURN: -3
+  - update: STR_ELERIUM_CORE
+    tags:
+      ITEM_ENERGY_PER_TURN: 4
+  - update: STR_ELERIUM_VAULT
+    tags:
+      ITEM_ENERGY_PER_TURN: 4
+  - update: STR_ELERIUM_BOMB
+    tags:
+      ITEM_ENERGY_PER_TURN: 4
+  - update: STR_CONSUMER_CYBERNETICS
+    tags:
+      ITEM_MAX_AIM_CHANGE: 1
+      ITEM_MAX_MELEE_CHANGE: 1
+      ITEM_MAX_THROWING_CHANGE: 1
+  - update: STR_MEDICAL_CYBERNETICS
+    tags:
+      ITEM_MAX_HEALTH_CHANGE: 2
+      ITEM_MAX_ENERGY_CHANGE: 2
+      ITEM_MAX_STRENGTH_CHANGE: 2
+  - update: STR_MILITARY_CYBERNETICS
+    tags:
+      ITEM_MAX_HEALTH_CHANGE: 2
+      ITEM_MAX_ARMOR_CHANGE: 2
+      ITEM_MAX_AIM_CHANGE: 2
+      ITEM_MAX_MELEE_CHANGE: 2
+      ITEM_MAX_THROWING_CHANGE: 2
+  - update: STR_CONSUMER_CYBERNETICS_CODED
+    tags:
+      ITEM_MAX_ENERGY_CHANGE: -1
+  - update: STR_MEDICAL_CYBERNETICS_CODED
+    tags:
+      ITEM_MAX_ENERGY_CHANGE: -1
+  - update: STR_MILITARY_CYBERNETICS_CODED
+    tags:
+      ITEM_MAX_ENERGY_CHANGE: -1

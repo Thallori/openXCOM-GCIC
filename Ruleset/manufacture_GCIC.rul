@@ -282,7 +282,7 @@ manufacture:
     time: 12
     refund: true
     requiredItems:
-      STR_SHARES_GR: 2
+      STR_SHARES_GR: 4
     producedItems: {}
     events:
       STR_EVENT_LICENSE_LBOT1_ITEM: 100

@@ -47,8 +47,8 @@ items:
     bigSprite: 135
     invWidth: 2
     invHeight: 1
-    fixedWeapon: true
     defaultInventorySlot: STR_LEFT_LEG
+    fixedWeapon: true
     recover: false
   - type: STR_NULL_RIGHT_LEG
     categories: [STR_VOIDS_CATEGORY]
@@ -56,8 +56,8 @@ items:
     bigSprite: 135
     invWidth: 2
     invHeight: 1
-    fixedWeapon: true
     defaultInventorySlot: STR_RIGHT_LEG
+    fixedWeapon: true
     recover: false
   - type: STR_NULL_LEFT_SHOULDER
     categories: [STR_VOIDS_CATEGORY]
@@ -65,8 +65,8 @@ items:
     bigSprite: 135
     invWidth: 2
     invHeight: 1
-    fixedWeapon: true
     defaultInventorySlot: STR_LEFT_SHOULDER
+    fixedWeapon: true
     recover: false
   - type: STR_NULL_RIGHT_SHOULDER
     categories: [STR_VOIDS_CATEGORY]
@@ -74,8 +74,8 @@ items:
     bigSprite: 135
     invWidth: 2
     invHeight: 1
-    fixedWeapon: true
     defaultInventorySlot: STR_RIGHT_SHOULDER
+    fixedWeapon: true
     recover: false
   - type: STR_NULL_BACK_PACK
     categories: [STR_VOIDS_CATEGORY]
@@ -83,8 +83,8 @@ items:
     bigSprite: 136
     invWidth: 3
     invHeight: 3
-    fixedWeapon: true
     defaultInventorySlot: STR_BACK_PACK
+    fixedWeapon: true
     recover: false
   - type: STR_NULL_SMALL_BACKPACK
     categories: [STR_VOIDS_CATEGORY]
@@ -92,9 +92,9 @@ items:
     bigSprite: 300
     invWidth: 2
     invHeight: 3
-    fixedWeapon: true
-    defaultInventorySlot: STR_BACK_PACK
     defaultInvSlotX: 1
+    defaultInventorySlot: STR_BACK_PACK
+    fixedWeapon: true
     recover: false
   - type: STR_NULL_BELT
     categories: [STR_VOIDS_CATEGORY]
@@ -102,8 +102,8 @@ items:
     bigSprite: 137
     invWidth: 4
     invHeight: 2
-    fixedWeapon: true
     defaultInventorySlot: STR_BELT
+    fixedWeapon: true
     recover: false
   - type: STR_NULL_QD_SLOT
     categories: [STR_VOIDS_CATEGORY]
@@ -111,17 +111,8 @@ items:
     bigSprite: 134
     invWidth: 1
     invHeight: 2
-    fixedWeapon: true
     defaultInventorySlot: STR_QD_SLOT
-    recover: false
-  - type: STR_NULL_QD_SLOT
-    categories: [STR_VOIDS_CATEGORY]
-    weight: 0
-    bigSprite: 134
-    invWidth: 1
-    invHeight: 2
     fixedWeapon: true
-    defaultInventorySlot: STR_QD_SLOT
     recover: false
   - type: STR_NULL_LHAND
     categories: [STR_VOIDS_CATEGORY]
@@ -129,8 +120,27 @@ items:
     bigSprite: 334
     invWidth: 2
     invHeight: 3
-    fixedWeapon: true
     defaultInventorySlot: STR_LEFT_HAND
+    fixedWeapon: true
+    recover: false
+  - type: STR_NULL_CYBERDECK
+    categories: [STR_VOIDS_CATEGORY]
+    weight: 0
+    bigSprite: 335
+    invWidth: 1
+    invHeight: 3
+    defaultInventorySlot: STR_CYBER_DECK
+    fixedWeapon: true
+    recover: false
+  - type: STR_NULL_1CYBERDECK
+    categories: [STR_VOIDS_CATEGORY]
+    weight: 0
+    bigSprite: 336
+    invWidth: 1
+    invHeight: 2
+    defaultInvSlotY: 1
+    defaultInventorySlot: STR_CYBER_DECK
+    fixedWeapon: true
     recover: false
 #weapons
 # built-ins
@@ -858,6 +868,17 @@ items:
     reloadSound: 155
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: &allExceptCyberdeck
+      - STR_GROUND
+      - STR_RIGHT_HAND
+      - STR_LEFT_HAND
+      - STR_BELT
+      - STR_RIGHT_LEG
+      - STR_LEFT_LEG
+      - STR_RIGHT_SHOULDER
+      - STR_LEFT_SHOULDER
+      - STR_BACK_PACK
+      - STR_QD_SLOT
     battleType: 1
     weight: 7
     compatibleAmmo:
@@ -887,6 +908,7 @@ items:
     transferTime: 12
     bigSprite: 105
     floorSprite: 105
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -909,6 +931,7 @@ items:
     transferTime: 12
     bigSprite: 106
     floorSprite: 106
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -941,6 +964,7 @@ items:
     fireSound: 124
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 4
     compatibleAmmo:
@@ -969,6 +993,7 @@ items:
     transferTime: 12
     bigSprite: 124
     floorSprite: 123
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -991,6 +1016,7 @@ items:
     bigSprite: 167
     floorSprite: 158
     handSprite: 360
+    supportedInventorySections: *allExceptCyberdeck
     bulletSprite: 16
     bulletSpeed: 20
     fireSound: 124
@@ -1031,6 +1057,7 @@ items:
     transferTime: 12
     bigSprite: 168
     floorSprite: 159
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: -1
     battleType: 2
@@ -1058,6 +1085,7 @@ items:
     reloadSound: 120
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 8
     compatibleAmmo:
@@ -1091,6 +1119,7 @@ items:
     transferTime: 12
     bigSprite: 311
     floorSprite: 287
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -1116,6 +1145,7 @@ items:
     transferTime: 12
     bigSprite: 312
     floorSprite: 288
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -1150,6 +1180,7 @@ items:
     fireSound: 4
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 9
     compatibleAmmo:
@@ -1179,6 +1210,7 @@ items:
     transferTime: 12
     bigSprite: 162
     floorSprite: 155
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -1208,6 +1240,7 @@ items:
     reloadSound: 154
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 10
     compatibleAmmo:
@@ -1239,6 +1272,7 @@ items:
     transferTime: 12
     bigSprite: 309
     floorSprite: 285
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 151
     hitAnimation: 26
     battleType: 2
@@ -1270,6 +1304,7 @@ items:
     fireSound: 138
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 18
     compatibleAmmo:
@@ -1311,6 +1346,7 @@ items:
     hitAnimation: -1
     invHeight: 1
     invWidth: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 8
     clipSize: 72
@@ -1338,6 +1374,7 @@ items:
     hitAnimation: -1
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 8
     clipSize: 27
@@ -1384,6 +1421,7 @@ items:
     hitAnimation: 0
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 17
     clipSize: 1
@@ -1442,6 +1480,7 @@ items:
     fireSound: 109
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 4
     compatibleAmmo:
@@ -1475,6 +1514,7 @@ items:
     transferTime: 4
     bigSprite: 141
     floorSprite: 137
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 110
     hitAnimation: 26
     battleType: 2
@@ -1505,6 +1545,7 @@ items:
     transferTime: 4
     bigSprite: 183
     floorSprite: 172
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 110
     hitAnimation: 26
     battleType: 2
@@ -1528,6 +1569,7 @@ items:
     transferTime: 4
     bigSprite: 184
     floorSprite: 173
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 110
     hitAnimation: 26
     battleType: 2
@@ -1552,6 +1594,7 @@ items:
     transferTime: 4
     bigSprite: 142
     floorSprite: 138
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -1587,6 +1630,7 @@ items:
     fireSound: 129
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 6
     arcingShot: true
@@ -1627,6 +1671,7 @@ items:
     transferTime: 4
     bigSprite: 181
     floorSprite: 170
+    supportedInventorySections: *allExceptCyberdeck
     bulletSprite: 21
     hitSound: 19
     hitAnimation: -1
@@ -1652,6 +1697,7 @@ items:
     bigSprite: 182
     floorSprite: 171
     bulletSprite: 22
+    supportedInventorySections: *allExceptCyberdeck
     explosionHitSound: 130
     hitAnimation: 0
     vaporColorSurface: 0
@@ -1689,6 +1735,7 @@ items:
     transferTime: 4
     bigSprite: 180
     floorSprite: 169
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: -1
     battleType: 2
@@ -1722,6 +1769,7 @@ items:
     reloadSound: 150
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 16
     compatibleAmmo:
@@ -1753,6 +1801,7 @@ items:
     transferTime: 4
     bigSprite: 265
     floorSprite: 248
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 151
     hitAnimation: 26
     battleType: 2
@@ -1780,6 +1829,7 @@ items:
     fireSound: 124
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 5
     compatibleAmmo:
@@ -1810,6 +1860,7 @@ items:
     bigSprite: 150
     floorSprite: 146
     handSprite: 328
+    supportedInventorySections: *allExceptCyberdeck
     bulletSprite: 1
     fireSound: 124
     invWidth: 1
@@ -1843,6 +1894,7 @@ items:
     transferTime: 4
     bigSprite: 151
     floorSprite: 147
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -1868,6 +1920,7 @@ items:
     fireSound: 124
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 7
     compatibleAmmo:
@@ -1909,6 +1962,7 @@ items:
     bigSprite: 190
     floorSprite: 177
     handSprite: 400
+    supportedInventorySections: *allExceptCyberdeck
     bulletSprite: 16
     bulletSpeed: 20
     fireSound: 124
@@ -1956,6 +2010,7 @@ items:
     transferTime: 4
     bigSprite: 191
     floorSprite: 178
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: -1
     battleType: 2
@@ -1981,6 +2036,7 @@ items:
     reloadSound: 120
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 12
     compatibleAmmo:
@@ -2021,6 +2077,7 @@ items:
     reloadSound: 120
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 12
     compatibleAmmo:
@@ -2054,6 +2111,7 @@ items:
     transferTime: 4
     bigSprite: 172
     floorSprite: 162
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -2081,6 +2139,7 @@ items:
     bigSprite: 173
     floorSprite: 163
     bulletSprite: 19
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -2112,6 +2171,7 @@ items:
     reloadSound: 154
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 15
     compatibleAmmo:
@@ -2144,6 +2204,7 @@ items:
     transferTime: 4
     bigSprite: 317
     floorSprite: 293
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 13
     hitAnimation: 26
     battleType: 2
@@ -2178,6 +2239,7 @@ items:
     hitAnimation: 36
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 9
     power: 30
@@ -2226,6 +2288,7 @@ items:
     reloadSound: 125
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 4
     compatibleAmmo:
@@ -2265,6 +2328,7 @@ items:
     reloadSound: 125
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 4
     compatibleAmmo:
@@ -2291,6 +2355,7 @@ items:
     transferTime: 4
     bigSprite: 160
     floorSprite: 153
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: 36
     battleType: 2
@@ -2325,6 +2390,7 @@ items:
     transferTime: 4
     bigSprite: 161
     floorSprite: 154
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: 36
     battleType: 2
@@ -2369,6 +2435,7 @@ items:
     hitAnimation: -1
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 12
     power: 28
@@ -2427,6 +2494,7 @@ items:
     reloadSound: 125
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 7
     compatibleAmmo:
@@ -2475,6 +2543,7 @@ items:
     reloadSound: 125
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 7
     compatibleAmmo:
@@ -2510,6 +2579,7 @@ items:
     transferTime: 4
     bigSprite: 279
     floorSprite: 256
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: -1
     battleType: 2
@@ -2544,6 +2614,7 @@ items:
     transferTime: 4
     bigSprite: 278
     floorSprite: 256
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: -1
     battleType: 2
@@ -2577,6 +2648,7 @@ items:
     bigSprite: 107
     floorSprite: 107
     handSprite: 152
+    supportedInventorySections: *allExceptCyberdeck
     bulletSprite: 11
     bulletSpeed: 30
     fireSound: 121
@@ -2633,6 +2705,7 @@ items:
     hitAnimation: -1
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 10
     power: 21
@@ -2691,6 +2764,7 @@ items:
     hitAnimation: 66
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 16
     power: 27
@@ -2748,6 +2822,7 @@ items:
     hitAnimation: 66
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 18
     power: 31
@@ -2804,6 +2879,7 @@ items:
     hitAnimation: -1
     invWidth: 2
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 38
     power: 17
@@ -2865,6 +2941,7 @@ items:
     hitAnimation: 0
     invWidth: 2
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 55
     power: 33
@@ -2920,6 +2997,7 @@ items:
     hitAnimation: 36
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 15
     power: 3
@@ -2977,6 +3055,7 @@ items:
     meleeAnimation: 24
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     spawnItem: STR_PERSONAL_DATA
     weight: 4
@@ -3028,6 +3107,7 @@ items:
       - STR_ALIEN_PLASMA_PISTOL_CLIP
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     accuracyAuto: 50
     accuracySnap: 65
     accuracyAimed: 85
@@ -3055,6 +3135,7 @@ items:
     costSell: 185000
     bigSprite: 34
     floorSprite: 33
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 133
     hitAnimation: 46
     vaporColorSurface: 4
@@ -3093,6 +3174,7 @@ items:
     hitAnimation: 36
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 8
     clipSize: -1
@@ -3148,6 +3230,7 @@ items:
     reloadSound: 125
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 3
     compatibleAmmo:
@@ -3184,6 +3267,7 @@ items:
     transferTime: 4
     bigSprite: 266
     floorSprite: 210
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: 36
     battleType: 2
@@ -3218,6 +3302,7 @@ items:
     transferTime: 4
     bigSprite: 231
     floorSprite: 210
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: 36
     battleType: 2
@@ -3273,6 +3358,7 @@ items:
     hitAnimation: -1
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 11
     clipSize: -1
@@ -3331,6 +3417,7 @@ items:
     reloadSound: 125
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 6
     compatibleAmmo:
@@ -3370,6 +3457,7 @@ items:
     transferTime: 4
     bigSprite: 267
     floorSprite: 212
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: -1
     battleType: 2
@@ -3404,6 +3492,7 @@ items:
     transferTime: 4
     bigSprite: 234
     floorSprite: 212
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: -1
     battleType: 2
@@ -3459,6 +3548,7 @@ items:
     hitAnimation: 36
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 17
     clipSize: -1
@@ -3516,6 +3606,7 @@ items:
     reloadSound: 125
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 12
     compatibleAmmo:
@@ -3553,6 +3644,7 @@ items:
     transferTime: 4
     bigSprite: 268
     floorSprite: 206
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: 36
     battleType: 2
@@ -3588,6 +3680,7 @@ items:
     transferTime: 4
     bigSprite: 227
     floorSprite: 206
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: 36
     battleType: 2
@@ -3644,6 +3737,7 @@ items:
     hitAnimation: 36
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 19
     clipSize: -1
@@ -3699,6 +3793,7 @@ items:
     reloadSound: 125
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 14
     compatibleAmmo:
@@ -3732,6 +3827,7 @@ items:
     transferTime: 4
     bigSprite: 269
     floorSprite: 221
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: 36
     battleType: 2
@@ -3768,6 +3864,7 @@ items:
     transferTime: 4
     bigSprite: 238
     floorSprite: 221
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 19
     hitAnimation: 36
     battleType: 2
@@ -3813,6 +3910,7 @@ items:
     hitAnimation: -1
     invWidth: 2
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 33
     power: 30
@@ -3874,6 +3972,7 @@ items:
     reloadSound: 125
     invWidth: 2
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 28
     compatibleAmmo:
@@ -3918,6 +4017,7 @@ items:
     hitAnimation: -1
     invWidth: 2
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 12
     clipSize: 15
@@ -3952,6 +4052,7 @@ items:
     hitAnimation: -1
     invWidth: 2
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 12
     clipSize: 135
@@ -3993,6 +4094,7 @@ items:
     hitAnimation: 0
     invWidth: 2
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 45
     clipSize: -1
@@ -4054,6 +4156,7 @@ items:
     hitAnimation: 0
     invWidth: 2
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 40
     compatibleAmmo:
@@ -4091,6 +4194,7 @@ items:
     hitAnimation: -1
     invWidth: 2
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 8
     clipSize: 2
@@ -4130,6 +4234,7 @@ items:
     hitAnimation: -1
     invWidth: 2
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 8
     clipSize: 8
@@ -4173,6 +4278,7 @@ items:
     fireSound: 139
     invWidth: 2
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 20
     arcingShot: true
@@ -4211,6 +4317,7 @@ items:
     vaporProbabilitySurface: 30
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 7
     clipSize: 1
@@ -4243,6 +4350,7 @@ items:
     vaporProbabilitySurface: 30
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 7
     clipSize: 1
@@ -4276,6 +4384,7 @@ items:
     fireSound: 104
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 9
     arcingShot: true
@@ -4309,6 +4418,7 @@ items:
     transferTime: 12
     bigSprite: 213
     floorSprite: 197
+    supportedInventorySections: *allExceptCyberdeck
     hitSound: 137
     hitAnimation: 26
     vaporColorSurface: 5
@@ -4345,6 +4455,7 @@ items:
     costSell: 575
     transferTime: 12
     bigSprite: 213
+    supportedInventorySections: *allExceptCyberdeck
     spawnItem: STR_WINDLASS_GRENADE_NO_RECOVER
     battleType: 2
     weight: 6
@@ -4365,6 +4476,7 @@ items:
     ufopediaType: STR_WINDLASS_LAUNCHER_AMMO_FAKE
     bigSprite: 214
     floorSprite: 198
+    supportedInventorySections: *allExceptCyberdeck
     hitAnimation: 0
     explosionSpeed: 2
     battleType: 4
@@ -4407,6 +4519,7 @@ items:
     bigSprite: 208
     floorSprite: 193
     handSprite: 440
+    supportedInventorySections: *allExceptCyberdeck
     hitAnimation: 96
     explosionHitSound: 134
     vaporColorSurface: 0
@@ -4456,6 +4569,7 @@ items:
     bigSprite: 209
     floorSprite: 194
     handSprite: 448
+    supportedInventorySections: *allExceptCyberdeck
     bulletSprite: 23
     bulletSpeed: -2
     hitAnimation: 88
@@ -4496,6 +4610,7 @@ items:
     bigSprite: 209
     floorSprite: 194
     handSprite: 448
+    supportedInventorySections: *allExceptCyberdeck
     hitAnimation: 88
     explosionHitSound: 135
     battleType: 4
@@ -4516,7 +4631,7 @@ items:
 
   - type: STR_EMPBOMB
     ufopediaType: STR_EMPBOMB_FAKE
-    categories: [STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_SPORT_CATEGORY, STR_TOOLS_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY, STR_PSI_CATEGORY]
+    categories: [STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_SPORT_CATEGORY, STR_TOOLS_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY, STR_PSI_CATEGORY, STR_CYBERDECK_CATEGORY]
     requiresBuy:
       - STR_TODO
       - STR_EMPBOMB
@@ -4571,7 +4686,7 @@ items:
     attraction: 20
     armor: 40
   - type: STR_EMPBOMB_FAKE
-    categories: [STR_DEBUG_CATEGORY, STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_SPORT_CATEGORY, STR_TOOLS_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY]
+    categories: [STR_DEBUG_CATEGORY, STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_SPORT_CATEGORY, STR_TOOLS_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY, STR_PSI_CATEGORY, STR_CYBERDECK_CATEGORY]
     requiresBuy:
       - STR_DEBUG
       - STR_TODO
@@ -4631,6 +4746,7 @@ items:
     bigSprite: 122
     floorSprite: 121
     handSprite: 216
+    supportedInventorySections: *allExceptCyberdeck
     hitAnimation: 0
     battleType: 4
     weight: 4
@@ -4663,6 +4779,7 @@ items:
     bigSprite: 326
     floorSprite: 302
     handSprite: 808
+    supportedInventorySections: *allExceptCyberdeck
     hitAnimation: 0
     battleType: 4
     weight: 3
@@ -4696,6 +4813,7 @@ items:
     bigSprite: 253
     floorSprite: 235
     handSprite: 576
+    supportedInventorySections: *allExceptCyberdeck
     hitAnimation: 0
     battleType: 4
     weight: 4
@@ -4729,6 +4847,7 @@ items:
     bigSprite: 275
     floorSprite: 253
     handSprite: 616
+    supportedInventorySections: *allExceptCyberdeck
     hitAnimation: 0
     invWidth: 2
     invHeight: 1
@@ -4755,7 +4874,7 @@ items:
     armor: 60
 
   - type: STR_ELERIUM_BOMB
-    categories: [STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_SPORT_CATEGORY, STR_TOOLS_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY]
+    categories: [STR_UNLICENSED_CATEGORY, STR_VACUUM_CATEGORY, STR_AQUATIC_CATEGORY, STR_SPORT_CATEGORY, STR_TOOLS_CATEGORY, STR_INFILTRATION_CATEGORY, STR_GRENADES_CATEGORY, STR_CYBERDECK_CATEGORY]
     specialType: 150
     recoveryPoints: 5
     size: 0.1
@@ -4801,8 +4920,7 @@ items:
     handSprite: 816
     meleeHitSound: 100
     meleeAnimation: 0
-    invWidth: 1
-    invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     weight: 3
     power: 8
@@ -4847,6 +4965,7 @@ items:
     meleeAnimation: 16
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     weight: 3
     power: 15
@@ -4886,6 +5005,7 @@ items:
     meleeAnimation: 0
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     weight: 7
     power: 12
@@ -4928,6 +5048,7 @@ items:
     meleeAnimation: 0
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     weight: 20
     power: 40
@@ -4973,6 +5094,7 @@ items:
     meleeAnimation: 0
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     weight: 4
     power: 16
@@ -5021,6 +5143,7 @@ items:
     meleeAnimation: 0 #todo
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     weight: 6
     power: 42
@@ -5070,6 +5193,7 @@ items:
     hitAnimation: 56
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 4
     power: 22
@@ -5126,6 +5250,7 @@ items:
     fireSound: 108
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 3
     compatibleAmmo:
@@ -5160,6 +5285,7 @@ items:
     fireSound: 108
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 3
     compatibleAmmo:
@@ -5190,6 +5316,7 @@ items:
     floorSprite: 141
     hitSound: 105
     hitAnimation: 56
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 2
     clipSize: 2
@@ -5226,6 +5353,7 @@ items:
     meleeAnimation: 0
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     weight: 6
     power: 16
@@ -5278,6 +5406,7 @@ items:
     meleeAnimation: 0
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     weight: 7
     power: 22
@@ -5331,6 +5460,7 @@ items:
     fireSound: 39
     hitSound: 100
     hitAnimation: 26
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 4
     power: 8
@@ -5396,6 +5526,7 @@ items:
     fireSound: 109
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 5
     compatibleAmmo:
@@ -5433,6 +5564,7 @@ items:
     fireSound: 109
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 8
     compatibleAmmo:
@@ -5467,6 +5599,7 @@ items:
     floorSprite: 268
     hitSound: 151
     hitAnimation: 26
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 2
     clipSize: 5
@@ -5498,6 +5631,7 @@ items:
     reloadSound: 140 #
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 5
     arcingShot: true
@@ -5544,6 +5678,7 @@ items:
     reloadSound: 140 #
     invWidth: 2
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 8
     arcingShot: true
@@ -5587,6 +5722,7 @@ items:
     hitAnimation: 26
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 3
     clipSize: 6
@@ -5614,6 +5750,7 @@ items:
     hitAnimation: 56
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 3
     clipSize: 6
@@ -5645,6 +5782,7 @@ items:
     hitAnimation: 0
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 4
     clipSize: 6
@@ -5680,6 +5818,7 @@ items:
     hitAnimation: 86
     invWidth: 1
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 14
     power: 12
@@ -5741,6 +5880,7 @@ items:
     hitAnimation: 26
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 6
     power: 10
@@ -5793,6 +5933,7 @@ items:
     meleeHitSound: 105
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 3
     weight: 4
     power: 14
@@ -5840,6 +5981,7 @@ items:
     hitAnimation: 76
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 5
     power: 12
@@ -5885,6 +6027,7 @@ items:
     fireSound: 4
     invWidth: 2
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 8
     arcingShot: true
@@ -5920,6 +6063,7 @@ items:
     hitAnimation: 26
     invWidth: 1
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 2
     clipSize: 40
@@ -5951,6 +6095,7 @@ items:
     fireSound: 4
     invWidth: 2
     invHeight: 3
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 20
     arcingShot: true
@@ -5989,6 +6134,7 @@ items:
     hitAnimation: 26
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 14
     clipSize: 28
@@ -6020,6 +6166,7 @@ items:
     reloadSound: 140
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 6
     arcingShot: true
@@ -6063,6 +6210,7 @@ items:
     spawnItem: STR_CHEMFLARE_NO_RECOVER
     invWidth: 1
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 4
     clipSize: 6
@@ -6097,6 +6245,7 @@ items:
     hitAnimation: 26
     invWidth: 1
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 2
     weight: 4
     clipSize: 6
@@ -6121,6 +6270,7 @@ items:
     bigSprite: 55
     floorSprite: 72
     handSprite: 192
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 10
     weight: 3
     power: 14
@@ -6143,6 +6293,7 @@ items:
     bigSprite: 119
     floorSprite: 118
     handSprite: 184
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 10
     weight: 2
     power: 12
@@ -6159,6 +6310,7 @@ items:
     bigSprite: 119
     floorSprite: 118
     handSprite: 184
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 10
     weight: 2
     power: 12
@@ -6177,6 +6329,7 @@ items:
     bigSprite: 121
     floorSprite: 120
     handSprite: 208
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 7
     weight: 3
     tuUse: 15
@@ -6196,6 +6349,7 @@ items:
     floorSprite: 181
     invWidth: 1
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 6
     medikitActionName: STR_USE_INHALER
     weight: 2
@@ -6225,6 +6379,7 @@ items:
     floorSprite: 290
     invWidth: 1
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 6
     medikitActionName: STR_USE_INHALER
     weight: 2
@@ -6254,6 +6409,7 @@ items:
     floorSprite: 291
     invWidth: 1
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 6
     medikitActionName: STR_USE_INHALER
     weight: 3
@@ -6282,6 +6438,7 @@ items:
     floorSprite: 191
     invWidth: 1
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 6
     medikitActionName: STR_USE_INHALER
     weight: 3
@@ -6310,6 +6467,7 @@ items:
     floorSprite: 192
     invWidth: 1
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 6
     medikitActionName: STR_USE_INHALER
     weight: 3
@@ -6339,6 +6497,7 @@ items:
     floorSprite: 108
     invWidth: 1
     invHeight: 1
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 6
     medikitActionName: STR_USE_SPRAY
     weight: 2
@@ -6365,6 +6524,7 @@ items:
     handSprite: 200
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 6
     weight: 6
     painKiller: 3
@@ -6393,6 +6553,7 @@ items:
     handSprite: 408
     invWidth: 2
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 6
     weight: 15
     painKiller: 8
@@ -6430,6 +6591,7 @@ items:
     meleeAnimation: 0
     invWidth: 2
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 1
     weight: 9
     clipSize: 5
@@ -6566,6 +6728,7 @@ items:
     costSell: 80000
     recoveryPoints: 5
     bigSprite: 211
+    supportedInventorySections: *allExceptCyberdeck
     weight: 4
     armor: 40
 # remains
@@ -6580,6 +6743,7 @@ items:
     bigSprite: 153
     invWidth: 2
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     weight: 12
   - type: STR_AG_UNIT
     categories: [STR_RESOURCES_CATEGORY]
@@ -6590,6 +6754,7 @@ items:
     costSell: 1500
     transferTime: 4
     bigSprite: 199
+    supportedInventorySections: *allExceptCyberdeck
     ignoreInCraftEquip: true
     battleType: 10
     weight: -4
@@ -6604,6 +6769,7 @@ items:
     costSell: 1200
     transferTime: 72
     bigSprite: 246
+    supportedInventorySections: *allExceptCyberdeck
     recoveryPoints: -1
     recoveryDividers:
       STR_OTHER: -4
@@ -6619,6 +6785,7 @@ items:
     costSell: 250
     transferTime: 4
     bigSprite: 198
+    supportedInventorySections: *allExceptCyberdeck
     weight: 2
 # tier 2
   - type: STR_NANOWEAVE
@@ -6630,6 +6797,7 @@ items:
     costSell: 2500
     transferTime: 4
     bigSprite: 247
+    supportedInventorySections: *allExceptCyberdeck
     weight: 2
   - type: STR_PLASTICS
     categories: [STR_RESOURCES_CATEGORY]
@@ -6640,6 +6808,7 @@ items:
     costSell: 1000
     transferTime: 4
     bigSprite: 170
+    supportedInventorySections: *allExceptCyberdeck
     weight: 4
     armor: 40
 # tier 3
@@ -6652,6 +6821,7 @@ items:
     costSell: 6250
     transferTime: 4
     bigSprite: 245
+    supportedInventorySections: *allExceptCyberdeck
     recoveryPoints: 1
     weight: 6
     armor: 100
@@ -6679,6 +6849,7 @@ items:
     costSell: 0
     transferTime: 4
     bigSprite: 152
+    supportedInventorySections: *allExceptCyberdeck
     weight: 2
   - type: STR_SEC_LICENSE_ITEM
     categories: [STR_PERKS_CATEGORY]
@@ -6699,6 +6870,7 @@ items:
     handSprite: 800
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     battleType: 6
     medikitActionName: STR_USE_DRINK
     weight: 5
@@ -6758,6 +6930,7 @@ items:
     ufopediaType: STR_GCIC_TRADE_SECRETS_MISSIONS
     bigSprite: 262
     floorSprite: 243
+    supportedInventorySections: *allExceptCyberdeck
     costSell: 150000
     recoveryPoints: -50
     weight: 3
@@ -6818,18 +6991,21 @@ items:
     categories: [STR_PERKS_CATEGORY]
     recoveryPoints: 2
     costSell: 4500
+    supportedInventorySections: *allExceptCyberdeck
     weight: 1
     armor: 255
   - type: STR_BOUNTY_2
     categories: [STR_PERKS_CATEGORY]
     recoveryPoints: 3
     costSell: 25000
+    supportedInventorySections: *allExceptCyberdeck
     weight: 1
     armor: 255
 
   - type: STR_IRS_SUBSIDY
     categories: [STR_PERKS_CATEGORY]
     costSell: 5000
+    supportedInventorySections: *allExceptCyberdeck
     weight: 1
     armor: 255
 # tasks
@@ -6856,6 +7032,7 @@ items:
       STR_BOUNTY_2: [3]
     bigSprite: 211
     floorSprite: 245
+    supportedInventorySections: *allExceptCyberdeck
     weight: 4
     armor: 255
   - type: STR_BOUNTY_CHRYSSALID_ELDER
@@ -6866,6 +7043,7 @@ items:
       STR_BOUNTY_2: [1]
     bigSprite: 211
     floorSprite: 245
+    supportedInventorySections: *allExceptCyberdeck
     weight: 4
     armor: 255
 
@@ -6874,6 +7052,7 @@ items:
     categories: [STR_PERKS_CATEGORY]
     bigSprite: 258
     floorSprite: 239
+    supportedInventorySections: *allExceptCyberdeck
     recoveryPoints: -5
     recoveryTransformations:
       STR_PERSONAL_DATA: [5]
@@ -6883,6 +7062,7 @@ items:
     categories: [STR_PERKS_CATEGORY]
     bigSprite: 259
     floorSprite: 240
+    supportedInventorySections: *allExceptCyberdeck
     recoveryPoints: -10
     recoveryTransformations:
       STR_SECRET_DATA: [2]
@@ -6892,6 +7072,7 @@ items:
     categories: [STR_PERKS_CATEGORY]
     bigSprite: 257
     floorSprite: 238
+    supportedInventorySections: *allExceptCyberdeck
     recoveryPoints: -10
     recoveryTransformations:
       STR_MILITARY_CYBERNETICS_CODED: [2]
@@ -6914,6 +7095,7 @@ items:
     handSprite: 104
     invWidth: 1
     invHeight: 2
+    supportedInventorySections: *allExceptCyberdeck
     recoveryPoints: -20
     recoveryTransformations:
       STR_ALIEN_PLASMA_PISTOL: [1]
@@ -6924,6 +7106,7 @@ items:
     categories: [STR_PERKS_CATEGORY]
     bigSprite: 211
     floorSprite: 245
+    supportedInventorySections: *allExceptCyberdeck
     recoveryPoints: -30
     recoveryTransformations:
       STR_CHRYSSALID_EGG: [1]
@@ -7638,8 +7821,8 @@ items:
     categories: [STR_DEBUG_CATEGORY]
     recoveryTransformations:
       STR_AG_UNIT: [1]
-    bigSprite: 189
-    floorSprite: 176
+    bigSprite: 337
+    floorSprite: 307
     weight: 12
     invWidth: 2
     invHeight: 2
@@ -7648,8 +7831,8 @@ items:
   - type: STR_PET_ROBOTREAD_CORPSE
     name: STR_WRECK
     categories: [STR_DEBUG_CATEGORY]
-    bigSprite: 327
-    floorSprite: 303
+    bigSprite: 338
+    floorSprite: 308
     weight: 20
     invWidth: 2
     invHeight: 3

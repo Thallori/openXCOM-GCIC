@@ -428,7 +428,9 @@ en-US:
   STR_RIGHT_SHOULDER: "R. SHLD."
   STR_LEFT_SHOULDER: "L. SHLD."
   STR_BACK_PACK: "BACKPACK"
-  STR_QD_SLOT: "Q.D."
+  STR_QD_SLOT: "QD."
+  STR_CYBER_DECK: "M."
+  STR_CANNOT_PLACE_ITEM_INTO_THIS_SECTION: "Cyberdeck can only install modifications"
 
   STR_CRAFT_BATTERY_PACK_UC_TOOLTIP: "CRG> {ALT}+{2} kWH{ALT}{NEWLINE}SPD> {ALT}{3} Kn{ALT}"
   STR_CRAFT_BATTERY_PACK_UC_TOOLTIP2: "CRG> {ALT}+{2} kWH{ALT}{NEWLINE}SPD> {ALT}+{3} Kn{ALT}"
@@ -460,7 +462,6 @@ en-US:
   STR_UNPRIME_ACIDFLASK: "Stopper"
   STR_UNPRIME_ACIDFLASK_MESS: "Flask Closed"
   STR_ACIDFLASK_ATTACK: "Open & Throw!"
-  STR_EMPBOMB_ATTACK: "Charge & Throw!"
 
   STR_USE_SPRAY: "Spray"
   STR_USE_INHALER: "Inhale"
@@ -484,6 +485,7 @@ en-US:
 #item categories
   STR_CRAFTS_CATEGORY: "APS Craft"
   STR_CRAFT_SYSTEMS_CATEGORY: "Craft Mods"
+  STR_CYBERDECK_CATEGORY: "Cyberdeck Mods"
   STR_HWP_CATEGORY: "Pets"
   STR_OUTFITS_CATEGORY: "Outfits"
   STR_PISTOLS_CATEGORY: "Pistols"
@@ -1814,7 +1816,7 @@ en-US:
   STR_ACIDFLASK_UP: "{NEWLINE}> Radius: 4m{NEWLINE}> Range: 2m{NEWLINE}{NEWLINE}Universal precursor solvents in an easy to open flask. Once aerosolized, the fluids mix into hot potent acids, rapidly expanding and burning everything in a short radius. Including the user.{NEWLINE}{NEWLINE}PPE recommended."
   STR_EMPBOMB_FAKE: "Electropinch Pulser [info]"
   STR_EMPBOMB: "Electropinch Pulser"
-  STR_EMPBOMB_UP: "{NEWLINE}> Waypoints: 4{NEWLINE}> Range: 20m{NEWLINE}{NEWLINE}Unpatented a.grav device, invented by viral code and powered through a psionic loader. Under control of the user's mind, the cube will fly to a target location, discharge, then settle after impact. Indefinitely resuable provided the device is retrieved.{NEWLINE}{NEWLINE}Drains: 5 Resiliance{NEWLINE}Stun: +75%; Lethal: -65%{NEWLINE}Penetration: +15%"
+  STR_EMPBOMB_UP: "{NEWLINE}> Waypoints: 4{NEWLINE}> Range: 20m{NEWLINE}{NEWLINE}Unpatented a.grav electric bomb, powered through psionic loading. With guidance from the user's mind, the cube will fly to a target location, discharge, then settle after impact. It appears to be covered in slots for interfacing with other (likely similar) hardware.{NEWLINE}{NEWLINE}Indefinitely resuable provided the device is retrieved.{NEWLINE}{NEWLINE}Drains: 5 Resiliance{NEWLINE}Stun: +75%; Lethal: -65%{NEWLINE}Penetration: +15%"
   STR_PIPEBOMB: "Pipe Bomb"
   STR_PIPEBOMB_UP: "{NEWLINE}Compowder packed in a scrap metal pipe. As simple to operate as it is to make, this type of IED is older than the space-age. Remains popular among hobbyists and firebrands despite reliability issues."
   STR_PHXNECKLACE: "PHX Jewelry"

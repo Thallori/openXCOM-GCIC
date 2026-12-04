@@ -3,6 +3,8 @@
     listOrder: 1
   - type: STR_CRAFT_SYSTEMS_CATEGORY
     listOrder: 2
+  - type: STR_CYBERDECK_CATEGORY
+    listOrder: 3
   - type: STR_HWP_CATEGORY
     listOrder: 4
   - type: STR_OUTFITS_CATEGORY

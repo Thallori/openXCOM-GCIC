@@ -331,6 +331,7 @@ research:
     dependencies:
       - STR_SHARES_GR
       - STR_GR_MISSIONS2
+      - STR_TRG_RT_PREQ
   - name: STR_LBOT1_ITEM
     dependencies:
       - STR_LOCK
